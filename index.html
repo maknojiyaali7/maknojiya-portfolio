@@ -131,13 +131,28 @@ footer{border-top:1px solid #E5E7EB;color:#64748B}
  .reveal{opacity:1;transform:none}
 }
 
+
+/* Accessible mobile navigation */
+.menu-toggle{display:none;align-items:center;justify-content:center;gap:8px;padding:9px 13px;border:1px solid #DCE2EA;border-radius:11px;background:#FFFFFF;color:#1F2937;font-family:inherit;font-size:13px;font-weight:600;line-height:1.2;cursor:pointer}
+.menu-toggle:focus-visible,.mobile-nav a:focus-visible{outline:2px solid #2563EB;outline-offset:3px}
+.mobile-nav{display:none}
+.mobile-nav[hidden]{display:none!important}
+@media(max-width:800px){
+ .nav{flex-wrap:wrap;row-gap:12px}
+ .menu-toggle{display:inline-flex}
+ .mobile-nav:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex-basis:100%;padding:12px;border:1px solid #E5E7EB;border-radius:14px;background:#FFFFFF;box-shadow:0 8px 20px #0F172A0A}
+ .mobile-nav a{display:block;padding:10px 12px;border-radius:9px;background:#F8FAFC;color:#334155;font-size:14px;font-weight:600}
+ .mobile-nav a:hover{background:#EFF6FF;color:#1D4ED8}
+}
 </style>
 </head>
 <body>
 <header class="wrap nav">
   <a class="logo" href="#top">MA<span>.</span></a>
-  <nav class="navlinks"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+  <nav class="navlinks" aria-label="Primary navigation"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+  <button class="menu-toggle" type="button" aria-controls="mobile-navigation" aria-expanded="false" aria-label="Open menu"><span aria-hidden="true">☰</span><span>Menu</span></button>
   <a class="pill" href="#contact">Let’s talk ↗</a>
+  <nav class="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" hidden><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
 </header>
 <main id="top" class="wrap">
   <section class="hero">
@@ -145,7 +160,7 @@ footer{border-top:1px solid #E5E7EB;color:#64748B}
       <div class="eyebrow"><span class="dot"></span> Flutter developer · Open to collaborations</div>
       <h1>Building mobile<br>experiences that<br><span class="gradient">feel effortless.</span></h1>
       <p class="lead">I’m Maknojiya Abidali. I help agencies and product teams build, improve, and ship cross-platform mobile apps with Flutter — from responsive UI to API-powered features.</p>
-      <div class="actions"><a class="btn primary" href="#contact">Discuss a project <span>↗</span></a><a class="btn secondary" href="#work">Explore selected work ↓</a><a class="btn secondary" href="data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCA3IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago1IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgNyAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0F1dGhvciAoXChhbm9ueW1vdXNcKSkgL0NyZWF0aW9uRGF0ZSAoRDoyMDI2MTAwOTE1MjIzNCswMCcwMCcpIC9DcmVhdG9yIChcKHVuc3BlY2lmaWVkXCkpIC9LZXl3b3JkcyAoKSAvTW9kRGF0ZSAoRDoyMDI2MTAwOTE1MjIzNCswMCcwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gXChvcGVuc291cmNlXCkpIAogIC9TdWJqZWN0IChcKHVuc3BlY2lmaWVkXCkpIC9UaXRsZSAoXChhbm9ueW1vdXNcKSkgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNCAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggMjMwNQo+PgpzdHJlYW0KR2F1MEU+QmYpOCg0T1Q1Zk1BaiUyTCRlLWZdTVE0NjhENVVUbjA7b1NzOisjJFcoPjs8NDRUWlgkPT0mUDBJUU0jYiExaVg6VUo5ZmohQGpodTlEX0U6SEJoSF1lSjk6PnUuLyFUTHE7JU8+dXBSLDVdIUhNNUFzQm1PclpqKihVX0xGQD46YUdoRGFMUTxJYihEJTQzNltcUC9Ob3JsT2kuRzopaUxGR2JOIj1BV1FnaGQ4QydkWmg1bEFdW0UkY0J1LkBmO2dKJWdGLTM7VGBmclFFU2dzKiIjOjlSaGleTzNsU0dMSz1BKllITShFRzUhUVpFPyYtcjFfcDpYZ1B0NVxRRCpvUUcyPztkVGJnSk1PMVVCY2YzKUJaOVlxTmtBWFFYVFxNN3M5aXU+RkxwTkZkbFxvJiRxbm1nOz9IIl5FVE4nMXVdWEEncGNkbiZRMDs2TWtFVl1MRTElSyk9X1UiPiI1Sl4vTDQxXUJ0ZShEP1hZT10uaTNNOSw1L1F0RV4tZWFgY1psSkpTOidxak5nOT1GYDEydFwtOCJKNClzM1lUQ1ltLjliaytbKG0uLEUpWk8kWE5ETTFIWVNcRiZxS1JFWDZ1X2RnYTI5SWBZdTxFLjJfRElgaTs/UkcvaS9ZNTZxKkdzNk1iXUJfXVxmKHNbRVlxWWxxKEZFSElraScrX0hrYlN0MEZrY0w2MVAoKWd1K3RgVmFdbW9ZXm9zJVpdbDc2a1NMMzQ0OVxvYV5gT21nPTAlOS1bLFJmLmk9aURcY2pqKT5ZLEpFQSkjZkBqRSluNG1CSGZsSl9HI2IlU0YkQnRDJ3M9KylJPTdiV1EqTkZvP2goVzhSNUBAYTY/MkM/WzlOMiRmLTskZi9ZPzI6c2gmRWAyRCU3Q09wbjokRElPQmFxYFhKP1EmPjdENCs8Y244VUZVNkBWLEdOPTJfRl40OXVPZm8yNmAhZzhNaUBeQStcYWNdXlZXRzlQRDdBV1FANyNjZV9BTjc7LDN1Nkolcl5oYE9xITMyIjMjXldhTCkrUDBpUWcvTC9ZS3A9TG9ZKlUmMyhMaExZLSxiSSpQJGUqK2ZMOnJ1Mi84MCdORiw7altpXDpeKWw1LEpMZSVNM14hWjNNWysnQTM3SltZIjoxUTZFM0YvSitnTWRgWV4/RzlHVVo6TCYoRiE0KFE4Y001Iy9IRmFQQG8nYyRfIjo2Tm1QVVhgVmoqLSpkbyksbUw9RiUwLmxRO0VudClvJ0olaiQlUjNuWXBwUjI8aSU7KS0xTDFRTT8yWFZtTjFoPCs8UVU6YVZAMSFjdFZUITc4aSdkXThQPC4ma0xxTmIlPzktTSctREQtVyI0O25JNFBHXS9wRVNqbjYhJCw5b2EoYmEnWVsxXWUhQU8+JjROZy5mUmBCczBlKU5fNyktOWU9XCRoKHQlZUQ6WCY7K1dzUCZcMU5Ab1g5YWFMOSh0J042czRpLDkmITlENyltZj5HQHVkLCYyTG9kdDAzPkVjWztJWF4nXFdYYWEtN2UpQjYmckZqUW1LdXFaOWdZN1I9IlhIOSJTQWE7dDpAXGs8cTxXZnQ6L3BoYS9OcjdOVkVCakhqZipPMiloNz1LSVBuNTA8TmAiMCc1RkRYTyQlRWlOQTk2SVdEbjMjRCc3Ni5SbzkhI25vLC0ub1wrS2o5M1oqN2gyMj09ZmpFSHBqJyo7Yyc/ZSxwRD5hMXVFQic9aEovKUpLIzcmJUI2KF4pN1tyajtjSyU/JExsViInNzs2ViNsQk5SUEUvUyFZUmpZZTI7I1k8ZmtmLUg4Q049Mz5WTlo0OGo6KENtR1U5OiV0PGxYSltYU1NIU0kpYGdrbypRJnBVczlsVTFmTygkQElkJ2dhSz03PyxhZE9NPGhxKEEsdGdYZ247TmlNYyw+Ml1OY3M3ZjZqZmgyZj9Yb3QpMyVaS1JJMyM1Ijl1I3RsVUhbNlFBXWBQRC5IWW5oMy5gZzQ4QGMrVVoyOSVDNUM0aCxYLiJrcW5AXHBjdC0vRWN0KlVCNFNSU1RpRiFmKyhRNDcqbzsvbXBBPyVhdF5gO0JlOFZDLCJSV1UqTyw3TGMjbEdBMFVgaUpkQDdQP2MiXT5USDpjNzdbQkMrMyQoWU03MzQrcCNmXGUqOlw2bWFsWSUzKFw+dDo9aFdYUzxKVUFHTytSUjA6JWtMVWVVI3IlQ1FxYE8qNj9VRUgiNjRbcmpjNEttUl8oQzJtTk40PT1qLjY3IjotMlJmTWVUQHRkPUNlPGEiWmBWVTMsWGNUdWhNMC9gS0A8MFtaN19McjhGIlBdQlhOWDoyRjJeV0NeZl4+QzhjZD08TiFZYyU9YkA9KUJoKy5ILUJuX0xMJkJCZCMoKWc0ZF9UQUdbcURpNEN1cUZYcm9cKlFQWjguWTVcZV9VVCFtZk0pJl83OGFHbFUzUzwoMDglZWowOlVbXz8zWzZIYzk0X1hkJDZEZ15NSXJfYiwoNm9FRi9DUS1nOURVRjFoQUgqImk9aTk/PmZbIT89KiotRWk0RDhyQV9COFlfOzxMR0c7MGBKaSUvODtKdVpeOmNUOy1YaWFwSGM+P00rTW5WUkw9OSlJMjxjISQqZ2VFMyYhNTJDYGsqIjswLVk1bllYJjNeWD42Km5WN2hnajQ0ZnEnSF5mLmhBW1FJXSkxZS9DJHEmSnAwVVtYYCUudGE8Z3MuYz0lU0IuZmI4JWRjRVU/L11vZjpHXls5JCohRiZncFNuVU9NYChTdFwyPU4sbG8mcEleV2xCP2sna11iYmBATldoNXJwNVw3PTZAaUtbV1pwOTBoPFA+aD5IKFpDV0YqMFtYYnU5YE9ZN2I5bT8pUjpvZWJsLjdoPkA3RCdRYU5wS1Nca21FNTxNX2o8Ml9AU2ZULEV1OlJpVyUvTjxTJUZhRW8/MEgicSQuOz5eP2E1RDpyKGtCUVRCYmckdThXQzpQSEJOL1EnSmpRdVYtX2ciWk4pYnU9WFNCUTd1O18wOTJMKjRXQnUoNW4tPDk5WyUyWWhqP2paMig6KHMzKU5EcVprb09vLnB+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDkKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMDIgMDAwMDAgbiAKMDAwMDAwMDIwOSAwMDAwMCBuIAowMDAwMDAwMzIxIDAwMDAwIG4gCjAwMDAwMDA1MjQgMDAwMDAgbiAKMDAwMDAwMDU5MiAwMDAwMCBuIAowMDAwMDAwODcyIDAwMDAwIG4gCjAwMDAwMDA5MzEgMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8ZGY0YTVkODU1YzBmNGVlNzAyYThiNDQzOGU2YTYyNTE+PGRmNGE1ZDg1NWMwZjRlZTcwMmE4YjQ0MzhlNmE2MjUxPl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA2IDAgUgovUm9vdCA1IDAgUgovU2l6ZSA5Cj4+CnN0YXJ0eHJlZgozMzI3CiUlRU9GCg==" download="Maknojiya_Abidali_CV.pdf">Download CV ↓</a></div>
+      <div class="actions"><a class="btn primary" href="#contact">Discuss a project <span>↗</span></a><a class="btn secondary" href="#work">Explore selected work ↓</a><a class="btn secondary" href="assets/Maknojiya_Abidali_CV.pdf" download="Maknojiya_Abidali_CV.pdf">Download CV ↓</a></div>
       <p class="micro">Agency subcontracting · Feature development · Direct client projects</p>
     </div>
     <div class="visual" aria-label="Animated developer code illustration">
@@ -210,9 +225,42 @@ footer{border-top:1px solid #E5E7EB;color:#64748B}
 </main>
 <footer><div class="wrap footrow"><span>© <span id="year"></span> Maknojiya Abidali</span><span>Flutter development · Thoughtful interfaces · Reliable delivery</span><span class="social-links"><a href="https://www.linkedin.com/in/maknojiya-abidali-15a3bb377/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/maknojiyaali7" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="#top">Back to top ↑</a></span></div></footer>
 <script>
-document.getElementById('year').textContent = new Date().getFullYear();
-const observer = new IntersectionObserver(entries => entries.forEach(entry => { if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);} }), {threshold:.12});
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+const yearElement = document.getElementById('year');
+if (yearElement) yearElement.textContent = new Date().getFullYear();
+
+const menuButton = document.querySelector('.menu-toggle');
+const mobileMenu = document.getElementById('mobile-navigation');
+if (menuButton && mobileMenu) {
+  const closeMenu = (returnFocus = false) => {
+    mobileMenu.hidden = true;
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.setAttribute('aria-label', 'Open menu');
+    if (returnFocus) menuButton.focus();
+  };
+  menuButton.addEventListener('click', () => {
+    const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+    mobileMenu.hidden = isOpen;
+    menuButton.setAttribute('aria-expanded', String(!isOpen));
+    menuButton.setAttribute('aria-label', isOpen ? 'Open menu' : 'Close menu');
+    if (!isOpen) mobileMenu.querySelector('a')?.focus();
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeMenu()));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !mobileMenu.hidden) closeMenu(true);
+  });
+}
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+} else {
+  document.querySelectorAll('.reveal').forEach(element => element.classList.add('visible'));
+}
 </script>
 </body>
 </html>
