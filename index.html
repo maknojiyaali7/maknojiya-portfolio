@@ -88,6 +88,86 @@ body.is-wiping{overflow-x:hidden}
 }
 @media(prefers-reduced-motion:reduce){.palette-wipe{display:none!important}.reveal{opacity:1!important;transform:none!important}}
 
+
+/* Phase 2 + 3 — visual consistency, project navigation and accessible conversion */
+:root{--body-size:15px}
+body{font-size:15px}
+p{max-width:68ch}
+.hero-sub,.section-heading p,.role-copy p,.project-copy p,.cap p,.about-copy,.step p,.faq-a,.contact p{font-size:15px;line-height:1.78}
+.eyebrow,.kicker,.project-meta,.cap-num,.step small{font-size:10px;letter-spacing:.14em}
+.intro{padding-top:88px;padding-bottom:42px}
+.roles{padding-top:82px}
+.roles-heading{margin-bottom:58px}
+.projects{padding-top:112px;padding-bottom:100px}
+.section-heading{align-items:end;margin-bottom:48px;gap:48px}
+.section-heading>div{min-width:0}
+.section-heading p{max-width:390px;margin:0 0 3px}
+.project-list{gap:68px}
+.project{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(30px,5vw,64px)}
+.project-art{width:100%;aspect-ratio:16/10;min-height:0;padding:clamp(14px,2vw,24px);border-radius:28px;display:grid;place-items:center}
+.project-art img{display:block;width:100%;height:100%;max-height:none;object-fit:contain;object-position:center;min-width:0}
+.project-copy{max-width:460px}
+.project-copy h3{font-size:clamp(32px,3.5vw,46px);margin:15px 0 12px}
+.project-copy p{margin:0}
+.project-action{display:inline-flex;align-items:center;gap:9px;margin-top:21px;padding:10px 0;border-bottom:1px solid currentColor;font-size:11px;font-weight:800}
+.project-action:hover{gap:14px}
+.project-index{display:flex;flex-wrap:wrap;gap:8px;margin:-18px 0 42px}
+.project-index a{display:inline-flex;align-items:center;min-height:36px;padding:8px 13px;border:1px solid currentColor;border-radius:99px;font-size:10px;font-weight:800;transition:background .2s,color .2s,transform .2s}
+.project-index a:hover,.project-index a:focus-visible{background:var(--deep);color:#fff;transform:translateY(-2px)}
+.capabilities,.about,.process,.faq{padding-top:105px;padding-bottom:105px}
+.cap-grid{column-gap:34px;row-gap:12px}
+.cap{padding:27px 4px 32px}
+.cap h3{font-size:29px}
+.about-grid{gap:clamp(40px,7vw,90px)}
+.about-copy{max-width:66ch}
+.steps{gap:30px}
+.step{padding-top:19px}
+.faq-layout{gap:clamp(40px,7vw,90px)}
+.faq-item{border:1px solid #00000012}
+.faq-q{min-height:52px;padding:15px 18px;font-size:13px}
+.faq-a{padding:0 18px 18px}
+.contact{padding-top:100px;padding-bottom:65px}
+.contact-actions{gap:12px}
+.contact .button,.contact .button.light,.copy-email{min-height:46px;padding:14px 19px}
+.copy-email{border:1px solid currentColor;border-radius:99px;background:transparent;color:var(--ink);font:800 12px var(--body);cursor:pointer}
+.copy-email:hover{background:var(--soft)}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--deep);outline-offset:4px}
+.project-index a:focus-visible{outline-color:var(--ink)}
+@media(max-width:900px){
+ .project{gap:30px}
+ .project-art{border-radius:22px}
+ .section-heading{gap:24px}
+}
+@media(max-width:760px){
+ .intro{padding-top:65px;padding-bottom:28px}
+ .roles{padding-top:55px}
+ .roles-heading{margin-bottom:34px}
+ .projects,.capabilities,.about,.process,.faq{padding-top:68px;padding-bottom:68px}
+ .section-heading{display:block;margin-bottom:30px}
+ .section-heading p{margin-top:12px;max-width:58ch}
+ .project-index{gap:7px;margin:-4px 0 30px}
+ .project-index a{font-size:9px;padding:8px 10px;min-height:34px}
+ .project-list{gap:48px}
+ .project{grid-template-columns:minmax(0,1fr);gap:18px}
+ .project:nth-child(even) .project-art{order:0}
+ .project-art{aspect-ratio:16/10;min-height:0;padding:13px;border-radius:20px}
+ .project-art img{height:100%;max-height:none}
+ .project-copy h3{font-size:34px;margin:12px 0 8px}
+ .project-action{margin-top:14px}
+ .cap-grid{gap:4px}
+ .cap{padding:23px 2px 26px}
+ .about-grid,.faq-layout{gap:25px}
+ .steps{gap:24px 16px}
+ .contact{padding-top:70px;padding-bottom:40px}
+ .contact-actions{gap:9px}
+ .contact .button,.contact .button.light,.copy-email{font-size:11px;padding:12px 15px}
+}
+@media(max-width:380px){
+ .project-index a{font-size:8px;padding:7px 9px}
+ .project-copy h3{font-size:30px}
+ .steps{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body data-palette="pink">
@@ -122,13 +202,16 @@ body.is-wiping{overflow-x:hidden}
 </div></section>
 <section class="projects" id="work" data-palette="yellow"><div class="wrap">
 <div class="section-heading reveal"><div><span class="kicker">SELECTED WORK</span><h2 class="section-title">A few things I've built.</h2></div><p>Mobile products across finance, travel, payments and everyday services. Different challenges, one focus: useful experiences.</p></div>
+<nav class="project-index reveal" aria-label="Jump to a selected project">
+<a href="#project-easybalance">01 EasyBalance</a><a href="#project-nntravel">02 NNTravel</a><a href="#project-scanmyflight">03 ScanMyFlight</a><a href="#project-skynet">04 Skynet</a><a href="#project-zoobapay">05 ZoobaPay</a><a href="#project-hidaya">06 Hidaya</a>
+</nav>
 <div class="project-list">
-<article class="project reveal"><div class="project-art"><img src="assets/easybalance-showcase.webp" alt="EasyBalance bookkeeping app" loading="lazy"></div><div class="project-copy"><div class="project-meta"><span>POS & BOOKKEEPING</span><span>01 / 06</span></div><h3>EasyBalance.</h3><p>A merchant bookkeeping experience for tracking transactions, calculating profit and reviewing business reports. Flutter features, Firebase-backed data and reconciliation logic.</p><div class="tags"><span>Flutter</span><span>Firebase</span><span>Bookkeeping</span></div></div></article>
-<article class="project reveal"><div class="project-art"><img src="assets/nntravel-showcase.webp" alt="NNTravel booking app" loading="lazy"></div><div class="project-copy"><div class="project-meta"><span>TRAVEL BOOKING</span><span>02 / 06</span></div><h3>NNTravel.</h3><p>Travel booking flows for hotel discovery, filtering, live availability, booking history and multi-currency support, built around responsive Flutter screens and API-connected data.</p><div class="tags"><span>Flutter</span><span>REST APIs</span><span>Booking</span></div></div></article>
-<article class="project reveal"><div class="project-art"><img src="assets/scanmyflight-showcase.webp" alt="ScanMyFlight flight search app" loading="lazy"></div><div class="project-copy"><div class="project-meta"><span>FLIGHT & HOTEL SEARCH</span><span>03 / 06</span></div><h3>ScanMyFlight.</h3><p>Flight and hotel search experiences spanning price comparison, booking and itinerary management, with data-driven screens across the booking journey.</p><div class="tags"><span>Flutter</span><span>Search</span><span>Itineraries</span></div></div></article>
-<article class="project reveal"><div class="project-art"><img src="assets/skynet-showcase.webp" alt="Skynet customer app" loading="lazy"></div><div class="project-copy"><div class="project-meta"><span>ISP CUSTOMER APP</span><span>04 / 06</span></div><h3>Skynet.</h3><p>Customer-facing ISP features for account management and subscriber services, with clear mobile workflows and responsive Flutter UI.</p><div class="tags"><span>Flutter</span><span>Customer app</span><span>Account</span></div></div></article>
-<article class="project reveal"><div class="project-art"><img src="assets/zoobapay-showcase.webp" alt="ZoobaPay payment app" loading="lazy"></div><div class="project-copy"><div class="project-meta"><span>PAYMENTS</span><span>05 / 06</span></div><h3>ZoobaPay.</h3><p>Payment workflows for home-service installations, including service fees, payment history and reminders in a customer-facing mobile experience.</p><div class="tags"><span>Flutter</span><span>Payments</span><span>Transactions</span></div></div></article>
-<article class="project reveal"><div class="project-art"><img src="assets/hidaya-showcase.webp" alt="Hidaya app concept" loading="lazy"></div><div class="project-copy"><div class="project-meta"><span>PRODUCT STRATEGY & UI</span><span>06 / 06</span></div><h3>Hidaya.</h3><p>Product strategy and brand/UI direction, including research, privacy-first and offline-first planning, ethical monetization considerations and a Flutter UI kit. Product in development.</p><div class="tags"><span>Product strategy</span><span>Brand identity</span><span>Flutter UI</span></div></div></article>
+<article class="project reveal" id="project-easybalance" aria-labelledby="title-easybalance"><div class="project-art"><img src="assets/easybalance-showcase.webp" alt="EasyBalance bookkeeping app" loading="lazy"></div><div class="project-copy"><div class="project-meta"><span>POS & BOOKKEEPING</span><span>01 / 06</span></div><h3 id="title-easybalance">EasyBalance.</h3><p>A merchant bookkeeping experience for tracking transactions, calculating profit and reviewing business reports. Flutter features, Firebase-backed data and reconciliation logic.</p><div class="tags"><span>Flutter</span><span>Firebase</span><span>Bookkeeping</span><a class="project-action" href="mailto:abidaly.dev@gmail.com?subject=Enquiry%20about%20EasyBalance">Discuss a similar project <span aria-hidden="true">↗</span></a></div></div></article>
+<article class="project reveal" id="project-nntravel" aria-labelledby="title-nntravel"><div class="project-art"><img src="assets/nntravel-showcase.webp" alt="NNTravel booking app" loading="lazy"></div><div class="project-copy"><div class="project-meta"><span>TRAVEL BOOKING</span><span>02 / 06</span></div><h3 id="title-nntravel">NNTravel.</h3><p>Travel booking flows for hotel discovery, filtering, live availability, booking history and multi-currency support, built around responsive Flutter screens and API-connected data.</p><div class="tags"><span>Flutter</span><span>REST APIs</span><span>Booking</span><a class="project-action" href="mailto:abidaly.dev@gmail.com?subject=Enquiry%20about%20NNTravel">Discuss a similar project <span aria-hidden="true">↗</span></a></div></div></article>
+<article class="project reveal" id="project-scanmyflight" aria-labelledby="title-scanmyflight"><div class="project-art"><img src="assets/scanmyflight-showcase.webp" alt="ScanMyFlight flight search app" loading="lazy"></div><div class="project-copy"><div class="project-meta"><span>FLIGHT & HOTEL SEARCH</span><span>03 / 06</span></div><h3 id="title-scanmyflight">ScanMyFlight.</h3><p>Flight and hotel search experiences spanning price comparison, booking and itinerary management, with data-driven screens across the booking journey.</p><div class="tags"><span>Flutter</span><span>Search</span><span>Itineraries</span><a class="project-action" href="mailto:abidaly.dev@gmail.com?subject=Enquiry%20about%20ScanMyFlight">Discuss a similar project <span aria-hidden="true">↗</span></a></div></div></article>
+<article class="project reveal" id="project-skynet" aria-labelledby="title-skynet"><div class="project-art"><img src="assets/skynet-showcase.webp" alt="Skynet customer app" loading="lazy"></div><div class="project-copy"><div class="project-meta"><span>ISP CUSTOMER APP</span><span>04 / 06</span></div><h3 id="title-skynet">Skynet.</h3><p>Customer-facing ISP features for account management and subscriber services, with clear mobile workflows and responsive Flutter UI.</p><div class="tags"><span>Flutter</span><span>Customer app</span><span>Account</span><a class="project-action" href="mailto:abidaly.dev@gmail.com?subject=Enquiry%20about%20Skynet">Discuss a similar project <span aria-hidden="true">↗</span></a></div></div></article>
+<article class="project reveal" id="project-zoobapay" aria-labelledby="title-zoobapay"><div class="project-art"><img src="assets/zoobapay-showcase.webp" alt="ZoobaPay payment app" loading="lazy"></div><div class="project-copy"><div class="project-meta"><span>PAYMENTS</span><span>05 / 06</span></div><h3 id="title-zoobapay">ZoobaPay.</h3><p>Payment workflows for home-service installations, including service fees, payment history and reminders in a customer-facing mobile experience.</p><div class="tags"><span>Flutter</span><span>Payments</span><span>Transactions</span><a class="project-action" href="mailto:abidaly.dev@gmail.com?subject=Enquiry%20about%20ZoobaPay">Discuss a similar project <span aria-hidden="true">↗</span></a></div></div></article>
+<article class="project reveal" id="project-hidaya" aria-labelledby="title-hidaya"><div class="project-art"><img src="assets/hidaya-showcase.webp" alt="Hidaya app concept" loading="lazy"></div><div class="project-copy"><div class="project-meta"><span>PRODUCT STRATEGY & UI</span><span>06 / 06</span></div><h3 id="title-hidaya">Hidaya.</h3><p>Product strategy and brand/UI direction, including research, privacy-first and offline-first planning, ethical monetization considerations and a Flutter UI kit. Product in development.</p><div class="tags"><span>Product strategy</span><span>Brand identity</span><span>Flutter UI</span><a class="project-action" href="mailto:abidaly.dev@gmail.com?subject=Enquiry%20about%20Hidaya">Discuss a similar project <span aria-hidden="true">↗</span></a></div></div></article>
 </div></div></section>
 <section class="capabilities" id="capabilities" data-palette="mint"><div class="wrap">
 <div class="section-heading reveal"><div><span class="kicker">WHAT I BUILD</span><h2 class="section-title">Too much for one screen?<br>Let's break it down.</h2></div><p>Good mobile products are more than interfaces. I work across the features and foundations that make the whole experience feel complete.</p></div>
@@ -146,13 +229,13 @@ body.is-wiping{overflow-x:hidden}
 <article class="step reveal"><small>STEP 04</small><h3>Deliver.</h3><p>Share progress, hand over changes and communicate what comes next.</p></article>
 </div></div></section>
 <section class="faq" id="faq" data-palette="yellow"><div class="wrap faq-layout"><div class="reveal"><span class="kicker">GOOD QUESTIONS</span><h2 class="section-title">Fair questions.</h2><p style="font-size:12px;max-width:280px">A few things you might want to know before we start working together.</p></div><div class="faq-list reveal">
-<div class="faq-item open"><button class="faq-q" aria-expanded="true"><span>What kind of projects do you work on?</span><span>−</span></button><div class="faq-a">I focus on Flutter mobile applications, feature development, API and Firebase integrations, payment flows, booking experiences and UI improvements.</div></div>
-<div class="faq-item"><button class="faq-q" aria-expanded="false"><span>Can you work on an existing Flutter app?</span><span>+</span></button><div class="faq-a">Yes. I can help understand the current codebase, fix issues, improve screens, integrate features and make existing workflows more reliable.</div></div>
-<div class="faq-item"><button class="faq-q" aria-expanded="false"><span>Do you handle API and Firebase integration?</span><span>+</span></button><div class="faq-a">Yes. My work includes REST API integration, authentication, CRUD operations, Firebase services, data handling and error states.</div></div>
-<div class="faq-item"><button class="faq-q" aria-expanded="false"><span>Can we discuss a small feature first?</span><span>+</span></button><div class="faq-a">Absolutely. Share the feature, expected behavior and any existing designs or code context, and we can define a practical scope.</div></div>
-<div class="faq-item"><button class="faq-q" aria-expanded="false"><span>How can I get in touch?</span><span>+</span></button><div class="faq-a">Send an email or connect through LinkedIn. Include a little context about your app or project so I can understand what you need.</div></div>
+<div class="faq-item open"><button class="faq-q" id="faq-q-1" aria-controls="faq-a-1" aria-expanded="true"><span>What kind of projects do you work on?</span><span>−</span></button><div class="faq-a" id="faq-a-1" role="region" aria-labelledby="faq-q-1">I focus on Flutter mobile applications, feature development, API and Firebase integrations, payment flows, booking experiences and UI improvements.</div></div>
+<div class="faq-item"><button class="faq-q" id="faq-q-2" aria-controls="faq-a-2" aria-expanded="false"><span>Can you work on an existing Flutter app?</span><span>+</span></button><div class="faq-a" id="faq-a-2" role="region" aria-labelledby="faq-q-2">Yes. I can help understand the current codebase, fix issues, improve screens, integrate features and make existing workflows more reliable.</div></div>
+<div class="faq-item"><button class="faq-q" id="faq-q-3" aria-controls="faq-a-3" aria-expanded="false"><span>Do you handle API and Firebase integration?</span><span>+</span></button><div class="faq-a" id="faq-a-3" role="region" aria-labelledby="faq-q-3">Yes. My work includes REST API integration, authentication, CRUD operations, Firebase services, data handling and error states.</div></div>
+<div class="faq-item"><button class="faq-q" id="faq-q-4" aria-controls="faq-a-4" aria-expanded="false"><span>Can we discuss a small feature first?</span><span>+</span></button><div class="faq-a" id="faq-a-4" role="region" aria-labelledby="faq-q-4">Absolutely. Share the feature, expected behavior and any existing designs or code context, and we can define a practical scope.</div></div>
+<div class="faq-item"><button class="faq-q" id="faq-q-5" aria-controls="faq-a-5" aria-expanded="false"><span>How can I get in touch?</span><span>+</span></button><div class="faq-a" id="faq-a-5" role="region" aria-labelledby="faq-q-5">Send an email or connect through LinkedIn. Include a little context about your app or project so I can understand what you need.</div></div>
 </div></div></section>
-<section class="contact" id="contact" data-palette="mint"><div class="wrap reveal"><span class="kicker">READY WHEN YOU ARE</span><h2>Take your idea<br>one step further.</h2><p>Have a mobile app idea, a feature to ship or an existing Flutter project that needs attention? Let's talk about it.</p><div class="contact-actions"><a class="button" href="mailto:abidaly.dev@gmail.com?subject=Flutter%20Project%20Enquiry">Let's build together ↗</a><a class="button light" href="assets/Maknojiya_Abidali_CV.pdf" download>Download CV ↓</a><a class="button light" href="https://www.linkedin.com/in/maknojiya-abidali-15a3bb377/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div><a class="email" href="mailto:abidaly.dev@gmail.com">abidaly.dev@gmail.com</a></div></section>
+<section class="contact" id="contact" data-palette="mint"><div class="wrap reveal"><span class="kicker">READY WHEN YOU ARE</span><h2>Take your idea<br>one step further.</h2><p>Have a mobile app idea, a feature to ship or an existing Flutter project that needs attention? Let's talk about it.</p><div class="contact-actions"><a class="button" href="mailto:abidaly.dev@gmail.com?subject=Flutter%20Project%20Enquiry">Let's build together ↗</a><a class="button light" href="assets/Maknojiya_Abidali_CV.pdf" download>Download CV ↓</a><a class="button light" href="https://www.linkedin.com/in/maknojiya-abidali-15a3bb377/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><button class="copy-email" id="copyEmail" type="button" aria-label="Copy email address">Copy email</button></div><a class="email" href="mailto:abidaly.dev@gmail.com">abidaly.dev@gmail.com</a></div></section>
 </main>
 <footer class="footer"><div class="wrap"><a class="footer-brand" href="#home">MAKNOJIYA.</a><div class="footer-links"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a href="https://github.com/maknojiyaali7" target="_blank" rel="noopener noreferrer">GitHub</a></div><small>© <span id="year"></span> Maknojiya Abidali · Designed with curiosity, built with Flutter.</small></div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
@@ -229,6 +312,21 @@ dots.forEach(d=>d.addEventListener('click',()=>{setRole(Number(d.dataset.role));
 if(!reduced)timer=setInterval(()=>setRole(active+1),3800);
 document.querySelectorAll('.faq-q').forEach(q=>q.addEventListener('click',()=>{const item=q.parentElement,open=item.classList.toggle('open');q.setAttribute('aria-expanded',String(open));q.lastElementChild.textContent=open?'−':'+'}));
 const menu=document.getElementById('menu'),nav=document.getElementById('navlinks');menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'Close ×':'Menu +';nav.classList.toggle('open',open)});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='Menu +'}));
+
+const copyEmailButton=document.getElementById('copyEmail');
+if(copyEmailButton)copyEmailButton.addEventListener('click',async()=>{
+ const address='abidaly.dev@gmail.com';
+ try{
+  if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(address);
+  else{
+   const field=document.createElement('textarea');field.value=address;field.setAttribute('readonly','');
+   field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();
+   const copied=document.execCommand('copy');field.remove();if(!copied)throw new Error('Copy unavailable');
+  }
+  copyEmailButton.textContent='Email copied ✓';copyEmailButton.setAttribute('aria-label','Email address copied');
+ }catch(error){copyEmailButton.textContent=address;copyEmailButton.setAttribute('aria-label',address)}
+});
+
 document.getElementById('year').textContent=new Date().getFullYear();
 if(reduced||!window.gsap)document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
 </script>
