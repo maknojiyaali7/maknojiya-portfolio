@@ -246,6 +246,12 @@ main>section[id],article[id]{scroll-margin-top:112px}
 .case-notes summary:focus-visible{outline:3px solid var(--deep);outline-offset:4px}
 @media(max-width:760px){.case-notes p{font-size:12px}}
 
+
+/* Robust FAQ disclosure animation for text-only answer panels */
+.faq-a{display:block;max-height:0;overflow:hidden;opacity:0;padding:0 18px;transition:max-height .28s ease,opacity .22s ease,padding .28s ease}
+.faq-item.open .faq-a{max-height:260px;opacity:1;padding:0 18px 18px}
+@media(prefers-reduced-motion:reduce){.faq-a{transition:none}}
+
 </style>
 </head>
 <body data-palette="pink">
@@ -299,7 +305,7 @@ main>section[id],article[id]{scroll-margin-top:112px}
 <article class="cap reveal"><span class="cap-num">03 — PRODUCT FEATURES</span><h3>Payments & complex flows.</h3><p>Payment gateway integration, booking journeys, multi-currency support and transaction experiences.</p><div class="cap-tags">PAYMENTS · BOOKINGS · TRANSACTIONS</div></article>
 <article class="cap reveal"><span class="cap-num">04 — QUALITY</span><h3>Polish & delivery.</h3><p>Localization, dark mode, loading and empty states, debugging, testing and app release preparation.</p><div class="cap-tags">LOCALIZATION · DEBUGGING · RELEASE</div></article>
 </div></div></section>
-<section class="about" id="about" data-palette="lavender"><div class="wrap about-grid reveal"><div><span class="kicker">A LITTLE ABOUT ME</span><h2>Curious by nature.<br>Practical by design.</h2></div><div><p class="about-copy">I'm a Flutter Developer who enjoys turning ideas into practical mobile applications. I care about the small decisions behind a good experience: a layout that adapts, an integration that behaves reliably, and an interface that feels clear without needing an explanation. I like learning by building, solving real development problems and working with people who care about what they're putting into the world.</p><div class="about-facts"><span>Based in Gujarat, India</span><span>Flutter & Dart</span><span>Open to opportunities</span></div></div></div></section>
+<section class="about" id="about" data-palette="lavender"><div class="wrap about-grid reveal"><div><span class="kicker">A LITTLE ABOUT ME</span><h2>Curious by nature.<br>Practical by design.</h2></div><div><p class="about-copy">I'm a Flutter Developer who enjoys turning ideas into practical mobile applications. I care about the small decisions behind a good experience: a layout that adapts, an integration that behaves reliably, and an interface that feels clear without needing an explanation. I like learning by building, solving real development problems and working with people who care about what they're putting into the world.</p><div class="about-facts"><span>Based in Gujarat, India</span><span>Flutter & Dart</span><span>Provider</span><span>REST APIs</span><span>Firebase</span><span>Payment integrations</span><span>Open to opportunities</span></div></div></div></section>
 <section class="process" id="process" data-palette="pink"><div class="wrap"><div class="section-heading reveal"><div><span class="kicker">HOW I WORK</span><h2 class="section-title">You stay in the loop.</h2></div><p>A straightforward process keeps collaboration transparent and helps turn requirements into reliable results.</p></div><div class="steps">
 <article class="step reveal"><small>STEP 01</small><h3>Understand.</h3><p>Get clear on the goal, users, requirements and existing project setup.</p></article>
 <article class="step reveal"><small>STEP 02</small><h3>Shape.</h3><p>Break the work into practical tasks and plan the interface and app flow.</p></article>
