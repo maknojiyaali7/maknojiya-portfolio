@@ -57,7 +57,8 @@ body.is-wiping .palette-wipe{visibility:visible}
 @media(prefers-reduced-motion:reduce){.palette-wipe{display:none}}
 </style>
 </head>
-<body data-palette="pink">\n<svg class="palette-wipe" id="paletteWipe" viewBox="0 0 1200 900" preserveAspectRatio="none" aria-hidden="true"><path id="paletteWipePath" d="M-80 -40 H1320 C1120 95 1450 220 1190 365 C1030 520 1450 700 1240 940 H-80 Z" /></svg>
+<body data-palette="pink">
+<svg class="palette-wipe" id="paletteWipe" viewBox="0 0 1200 900" preserveAspectRatio="none" aria-hidden="true"><path id="paletteWipePath" d="M-80 -40 H1320 C1120 95 1450 220 1190 365 C1030 520 1450 700 1240 940 H-80 Z" /></svg>
 <header class="topbar"><nav class="nav" aria-label="Main navigation">
 <a class="brand" href="#home">MAKNOJIYA.</a>
 <div class="navlinks" id="navlinks"><a href="#work">Work</a><a href="#capabilities">What I build</a><a href="#about">About</a><a href="#process">Process</a><a href="#faq">FAQ</a></div>
@@ -120,7 +121,9 @@ body.is-wiping .palette-wipe{visibility:visible}
 <section class="contact" id="contact"><div class="wrap reveal"><span class="kicker">READY WHEN YOU ARE</span><h2>Take your idea<br>one step further.</h2><p>Have a mobile app idea, a feature to ship or an existing Flutter project that needs attention? Let's talk about it.</p><div class="contact-actions"><a class="button" href="mailto:abidaly.dev@gmail.com?subject=Flutter%20Project%20Enquiry">Let's build together ↗</a><a class="button light" href="assets/Maknojiya_Abidali_CV.pdf" download>Download CV ↓</a><a class="button light" href="https://www.linkedin.com/in/maknojiya-abidali-15a3bb377/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div><a class="email" href="mailto:abidaly.dev@gmail.com">abidaly.dev@gmail.com</a></div></section>
 </main>
 <footer class="footer"><div class="wrap"><a class="footer-brand" href="#home">MAKNOJIYA.</a><div class="footer-links"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a href="https://github.com/maknojiyaali7" target="_blank" rel="noopener noreferrer">GitHub</a></div><small>© <span id="year"></span> Maknojiya Abidali · Designed with curiosity, built with Flutter.</small></div></footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>\n<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>\n<script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script>
 const body=document.body,word=document.getElementById('heroWord'),count=document.getElementById('heroCount');
 const roles=[{word:'Flutter Developer',palette:'pink'},{word:'App Creator',palette:'yellow'},{word:'UI Engineer',palette:'mint'},{word:'Problem Solver',palette:'lavender'}];
 const dots=[...document.querySelectorAll('.role-dot')];let active=0,timer;
