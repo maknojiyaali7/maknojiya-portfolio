@@ -58,7 +58,7 @@ body.is-wiping .palette-wipe{visibility:visible}
 </style>
 </head>
 <body data-palette="pink">
-<svg class="palette-wipe" id="paletteWipe" viewBox="0 0 1200 900" preserveAspectRatio="none" aria-hidden="true"><path id="paletteWipePath" d="M-80 -40 H1320 C1120 95 1450 220 1190 365 C1030 520 1450 700 1240 940 H-80 Z" /></svg>
+<svg class="palette-wipe" id="paletteWipe" viewBox="0 0 1200 900" preserveAspectRatio="none" aria-hidden="true"><path id="paletteWipePath" d="M-120 -80 C180 40 260 -40 470 35 C700 120 770 -10 980 55 C1190 120 1320 30 1450 -50 L1450 120 C1280 210 1320 320 1120 420 C900 560 1260 650 1450 790 L1450 980 L-120 980 Z" /></svg>
 <header class="topbar"><nav class="nav" aria-label="Main navigation">
 <a class="brand" href="#home">MAKNOJIYA.</a>
 <div class="navlinks" id="navlinks"><a href="#work">Work</a><a href="#capabilities">What I build</a><a href="#about">About</a><a href="#process">Process</a><a href="#faq">FAQ</a></div>
@@ -134,21 +134,21 @@ const paletteVars={pink:{bg:'#f59bb5',ink:'#4a1028',deep:'#650e32',soft:'#ffd5df
 let activePalette=null,paletteTimeline=null,paletteFrame=0;
 function applyScrollPalette(palette){
  if(!palette||palette===activePalette)return;
- activePalette=palette;
+ const previous=activePalette;activePalette=palette;
  const target=paletteVars[palette],theme=document.querySelector('meta[name="theme-color"]');
  if(reduced||!window.gsap){body.dataset.palette=palette;if(theme)theme.content=target.bg;return}
  const wipe=document.getElementById('paletteWipe'),path=document.getElementById('paletteWipePath');
  if(!wipe||!path){body.dataset.palette=palette;if(theme)theme.content=target.bg;return}
- if(paletteTimeline)paletteTimeline.kill();
+ if(paletteTimeline){paletteTimeline.kill();paletteTimeline=null}
  wipe.style.setProperty('--wipe-color',target.bg);body.classList.add('is-wiping');
  gsap.set(path,{scaleX:0,transformOrigin:'left center'});
  paletteTimeline=gsap.timeline({onComplete:()=>{
    body.dataset.palette=palette;if(theme)theme.content=target.bg;
    body.classList.remove('is-wiping');gsap.set(path,{scaleX:0});paletteTimeline=null;
  }});
- paletteTimeline.to(path,{scaleX:1,duration:.68,ease:'power2.inOut'})
+ paletteTimeline.to(path,{scaleX:1,duration:.9,ease:'power3.inOut'})
   .add(()=>{body.dataset.palette=palette;if(theme)theme.content=target.bg})
-  .to(path,{scaleX:0,transformOrigin:'right center',duration:.68,ease:'power2.inOut'});
+  .to(path,{scaleX:0,transformOrigin:'right center',duration:.82,ease:'power3.inOut'});
 }
 function syncActivePalette(){
  paletteFrame=0;
@@ -171,7 +171,7 @@ function initMotion(){
  if(reduced||!window.gsap||!window.ScrollTrigger){document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));return}
  gsap.registerPlugin(ScrollTrigger);
  syncActivePalette();
- gsap.utils.toArray('.reveal').forEach((el)=>{gsap.fromTo(el,{autoAlpha:0,y:34},{autoAlpha:1,y:0,duration:.85,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}})});
+ gsap.utils.toArray('.reveal').forEach((el)=>{gsap.fromTo(el,{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:.9,ease:'power3.out',immediateRender:false,scrollTrigger:{trigger:el,start:'top 90%',once:true,invalidateOnRefresh:true}})});
  gsap.utils.toArray('.project-art').forEach((el)=>gsap.fromTo(el,{clipPath:'inset(8% 8% 8% 8% round 28px)',scale:.96},{clipPath:'inset(0% 0% 0% 0% round 28px)',scale:1,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 84%',once:true}}));
  gsap.utils.toArray('.project-art img').forEach((img,i)=>gsap.fromTo(img,{y:24,scale:1.08},{y:0,scale:1,duration:1.25,ease:'power2.out',scrollTrigger:{trigger:img.closest('.project-art'),start:'top 85%',once:true}}));
  gsap.utils.toArray('.role-copy,.role-art,.cap,.step').forEach((el,i)=>gsap.fromTo(el,{y:26,autoAlpha:0},{y:0,autoAlpha:1,duration:.75,delay:(i%4)*.07,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}}));
