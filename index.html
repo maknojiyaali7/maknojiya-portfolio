@@ -50,13 +50,14 @@ body{transition:background-color .9s cubic-bezier(.22,.61,.36,1),color .65s ease
 
 
 /* Jellico-inspired organic vector colour wipe */
-.palette-wipe{position:fixed;inset:0;width:100%;height:100%;z-index:80;pointer-events:none;visibility:hidden}
-.palette-wipe path{fill:var(--wipe-color,#ffd64c);transform:scaleX(0);transform-origin:left center}
+.palette-wipe{position:fixed;inset:0;width:100%;height:100%;z-index:80;pointer-events:none;visibility:hidden;overflow:visible}
+.palette-wipe path{fill:var(--wipe-color,#ffd64c);transform:scaleX(0);transform-origin:left center;will-change:transform}
 body.is-wiping .palette-wipe{visibility:visible}
+@media(max-width:760px){.palette-wipe{width:140%;left:-20%}}
 @media(prefers-reduced-motion:reduce){.palette-wipe{display:none}}
 </style>
 </head>
-<body data-palette="pink">\n<svg class="palette-wipe" id="paletteWipe" viewBox="0 0 1200 900" preserveAspectRatio="none" aria-hidden="true"><path id="paletteWipePath" d="M0 0 H1400 C1120 150 1480 260 1180 420 C1080 590 1480 730 1180 900 H0 Z" /></svg>
+<body data-palette="pink">\n<svg class="palette-wipe" id="paletteWipe" viewBox="0 0 1200 900" preserveAspectRatio="none" aria-hidden="true"><path id="paletteWipePath" d="M-80 -40 H1320 C1120 95 1450 220 1190 365 C1030 520 1450 700 1240 940 H-80 Z" /></svg>
 <header class="topbar"><nav class="nav" aria-label="Main navigation">
 <a class="brand" href="#home">MAKNOJIYA.</a>
 <div class="navlinks" id="navlinks"><a href="#work">Work</a><a href="#capabilities">What I build</a><a href="#about">About</a><a href="#process">Process</a><a href="#faq">FAQ</a></div>
@@ -127,25 +128,34 @@ function setRole(i){active=(i+roles.length)%roles.length;word.classList.add('cha
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const paletteBySection={hero:'pink',intro:'pink',roles:'pink',projects:'yellow',capabilities:'mint',about:'lavender',process:'pink',faq:'yellow',contact:'mint'};
 const paletteVars={pink:{bg:'#f59bb5',ink:'#4a1028',deep:'#650e32',soft:'#ffd5df'},yellow:{bg:'#ffd64c',ink:'#4b3300',deep:'#765000',soft:'#ffe9a0'},mint:{bg:'#a9e5c9',ink:'#173f31',deep:'#17664b',soft:'#d4f5e5'},lavender:{bg:'#c8b9f7',ink:'#30204f',deep:'#56368c',soft:'#e6dcff'}};
-let wipeBusy=false;
+let wipeBusy=false,pendingPalette=null;
 function applyScrollPalette(section){
- const palette=paletteBySection[section];if(!palette||body.dataset.palette===palette||wipeBusy)return;
+ const palette=paletteBySection[section];if(!palette||body.dataset.palette===palette)return;
+ if(wipeBusy){pendingPalette=section;return}
  if(reduced||!window.gsap){body.dataset.palette=palette;return}
  const target=paletteVars[palette],wipe=document.getElementById('paletteWipe'),path=document.getElementById('paletteWipePath');
  wipeBusy=true;wipe.style.setProperty('--wipe-color',target.bg);body.classList.add('is-wiping');
- gsap.killTweensOf(path);
- gsap.set(path,{scaleX:0,transformOrigin:'left center'});
- gsap.timeline({onComplete:()=>{body.dataset.palette=palette;const theme=document.querySelector('meta[name="theme-color"]');if(theme)theme.content=target.bg;gsap.set(path,{scaleX:0});body.classList.remove('is-wiping');wipeBusy=false}})
- .to(path,{scaleX:1,duration:.85,ease:'power3.inOut'})
+ gsap.killTweensOf(path);gsap.set(path,{scaleX:0,transformOrigin:'left center'});
+ gsap.timeline({onComplete:()=>{
+   body.dataset.palette=palette;const theme=document.querySelector('meta[name="theme-color"]');if(theme)theme.content=target.bg;
+   gsap.set(path,{scaleX:0});body.classList.remove('is-wiping');wipeBusy=false;
+   if(pendingPalette){const next=pendingPalette;pendingPalette=null;requestAnimationFrame(()=>applyScrollPalette(next))}
+ }})
+ .to(path,{scaleX:1,duration:1.05,ease:'power2.inOut'})
  .add(()=>{body.dataset.palette=palette;const theme=document.querySelector('meta[name="theme-color"]');if(theme)theme.content=target.bg})
- .to(path,{scaleX:0,transformOrigin:'right center',duration:.72,ease:'power3.inOut'});
+ .to(path,{scaleX:0,transformOrigin:'right center',duration:.9,ease:'power2.inOut'});
 }
 function initMotion(){
  if(reduced||!window.gsap||!window.ScrollTrigger){document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));return}
  gsap.registerPlugin(ScrollTrigger);
  document.querySelectorAll('main > section').forEach(section=>{const key=[...section.classList].find(c=>paletteBySection[c]);if(!key)return;ScrollTrigger.create({trigger:section,start:'top 58%',end:'bottom 42%',onEnter:()=>applyScrollPalette(key),onEnterBack:()=>applyScrollPalette(key),invalidateOnRefresh:true})});
  gsap.utils.toArray('.reveal').forEach((el)=>{gsap.fromTo(el,{autoAlpha:0,y:34},{autoAlpha:1,y:0,duration:.85,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}})});
- gsap.utils.toArray('.project-art').forEach((el)=>gsap.fromTo(el,{clipPath:'inset(8% 8% 8% 8% round 28px)',scale:.96},{clipPath:'inset(0% 0% 0% 0% round 28px)',scale:1,duration:1,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 82%',once:true}}));
+ gsap.utils.toArray('.project-art').forEach((el)=>gsap.fromTo(el,{clipPath:'inset(8% 8% 8% 8% round 28px)',scale:.96},{clipPath:'inset(0% 0% 0% 0% round 28px)',scale:1,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 84%',once:true}}));
+ gsap.utils.toArray('.project-art img').forEach((img,i)=>gsap.fromTo(img,{y:24,scale:1.08},{y:0,scale:1,duration:1.25,ease:'power2.out',scrollTrigger:{trigger:img.closest('.project-art'),start:'top 85%',once:true}}));
+ gsap.utils.toArray('.role-copy,.role-art,.cap,.step').forEach((el,i)=>gsap.fromTo(el,{y:26,autoAlpha:0},{y:0,autoAlpha:1,duration:.75,delay:(i%4)*.07,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}}));
+ gsap.to('.hero-stage .phone-a',{y:-12,rotate:-8,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+ gsap.to('.hero-stage .phone-b',{y:18,rotate:8,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+ gsap.utils.toArray('.project-art').forEach((el,i)=>gsap.to(el,{y:i%2?-12:12,ease:'none',scrollTrigger:{trigger:el.closest('.project'),start:'top bottom',end:'bottom top',scrub:1}}));
  gsap.utils.toArray('.phone,.mini-phone').forEach((el,i)=>gsap.to(el,{y:i%2?-13:13,rotate:i%2?2:-2,duration:2.8,repeat:-1,yoyo:true,ease:'sine.inOut',delay:i*.12}));
 }
 if(document.readyState==='complete')initMotion();else window.addEventListener('load',initMotion,{once:true});
