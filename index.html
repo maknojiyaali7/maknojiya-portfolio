@@ -48,9 +48,15 @@ body{transition:background-color .9s cubic-bezier(.22,.61,.36,1),color .65s ease
 .footer{background:transparent;color:var(--ink);transition:color .65s ease}
 @media(max-width:760px){.project-art{min-height:250px}.project-art img{max-height:270px}}
 
+
+/* Jellico-inspired organic vector colour wipe */
+.palette-wipe{position:fixed;inset:0;width:100%;height:100%;z-index:80;pointer-events:none;visibility:hidden}
+.palette-wipe path{fill:var(--wipe-color,#ffd64c);transform:scaleX(0);transform-origin:left center}
+body.is-wiping .palette-wipe{visibility:visible}
+@media(prefers-reduced-motion:reduce){.palette-wipe{display:none}}
 </style>
 </head>
-<body data-palette="pink">
+<body data-palette="pink">\n<svg class="palette-wipe" id="paletteWipe" viewBox="0 0 1200 900" preserveAspectRatio="none" aria-hidden="true"><path id="paletteWipePath" d="M0 0 H900 C760 150 1080 260 900 420 C760 590 1080 730 900 900 H0 Z" /></svg>
 <header class="topbar"><nav class="nav" aria-label="Main navigation">
 <a class="brand" href="#home">MAKNOJIYA.</a>
 <div class="navlinks" id="navlinks"><a href="#work">Work</a><a href="#capabilities">What I build</a><a href="#about">About</a><a href="#process">Process</a><a href="#faq">FAQ</a></div>
@@ -113,21 +119,42 @@ body{transition:background-color .9s cubic-bezier(.22,.61,.36,1),color .65s ease
 <section class="contact" id="contact"><div class="wrap reveal"><span class="kicker">READY WHEN YOU ARE</span><h2>Take your idea<br>one step further.</h2><p>Have a mobile app idea, a feature to ship or an existing Flutter project that needs attention? Let's talk about it.</p><div class="contact-actions"><a class="button" href="mailto:abidaly.dev@gmail.com?subject=Flutter%20Project%20Enquiry">Let's build together ↗</a><a class="button light" href="assets/Maknojiya_Abidali_CV.pdf" download>Download CV ↓</a><a class="button light" href="https://www.linkedin.com/in/maknojiya-abidali-15a3bb377/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div><a class="email" href="mailto:abidaly.dev@gmail.com">abidaly.dev@gmail.com</a></div></section>
 </main>
 <footer class="footer"><div class="wrap"><a class="footer-brand" href="#home">MAKNOJIYA.</a><div class="footer-links"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a href="https://github.com/maknojiyaali7" target="_blank" rel="noopener noreferrer">GitHub</a></div><small>© <span id="year"></span> Maknojiya Abidali · Designed with curiosity, built with Flutter.</small></div></footer>
-<script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>\n<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>\n<script>
 const body=document.body,word=document.getElementById('heroWord'),count=document.getElementById('heroCount');
 const roles=[{word:'Flutter Developer',palette:'pink'},{word:'App Creator',palette:'yellow'},{word:'UI Engineer',palette:'mint'},{word:'Problem Solver',palette:'lavender'}];
 const dots=[...document.querySelectorAll('.role-dot')];let active=0,timer;
 function setRole(i){active=(i+roles.length)%roles.length;word.classList.add('changing');setTimeout(()=>{word.textContent=roles[active].word;word.classList.remove('changing');count.textContent=String(active+1).padStart(2,'0')+' / 04';dots.forEach((d,n)=>{d.classList.toggle('active',n===active);d.setAttribute('aria-pressed',String(n===active))});document.querySelector('meta[name="theme-color"]').content=getComputedStyle(body).backgroundColor},220)}
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const paletteBySection={hero:'pink',intro:'pink',roles:'pink',projects:'yellow',capabilities:'mint',about:'lavender',process:'pink',faq:'yellow',contact:'mint'};
-function applyScrollPalette(section){const palette=paletteBySection[section];if(!palette||body.dataset.palette===palette)return;body.dataset.palette=palette;const theme=document.querySelector('meta[name="theme-color"]');if(theme)theme.content=getComputedStyle(body).backgroundColor}
-if('IntersectionObserver'in window){const paletteObserver=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio);if(visible.length)applyScrollPalette([...visible[0].target.classList].find(c=>paletteBySection[c]))},{rootMargin:'-35% 0px -45% 0px',threshold:[0,.15,.3,.5,.7]});document.querySelectorAll('main > section').forEach(section=>paletteObserver.observe(section))}
+const paletteVars={pink:{bg:'#f59bb5',ink:'#4a1028',deep:'#650e32',soft:'#ffd5df'},yellow:{bg:'#ffd64c',ink:'#4b3300',deep:'#765000',soft:'#ffe9a0'},mint:{bg:'#a9e5c9',ink:'#173f31',deep:'#17664b',soft:'#d4f5e5'},lavender:{bg:'#c8b9f7',ink:'#30204f',deep:'#56368c',soft:'#e6dcff'}};
+let wipeBusy=false;
+function applyScrollPalette(section){
+ const palette=paletteBySection[section];if(!palette||body.dataset.palette===palette||wipeBusy)return;
+ if(reduced||!window.gsap){body.dataset.palette=palette;return}
+ const target=paletteVars[palette],wipe=document.getElementById('paletteWipe'),path=document.getElementById('paletteWipePath');
+ wipeBusy=true;wipe.style.setProperty('--wipe-color',target.bg);body.classList.add('is-wiping');
+ gsap.killTweensOf(path);
+ gsap.set(path,{scaleX:0,transformOrigin:'left center'});
+ gsap.timeline({onComplete:()=>{body.dataset.palette=palette;const theme=document.querySelector('meta[name="theme-color"]');if(theme)theme.content=target.bg;gsap.set(path,{scaleX:0});body.classList.remove('is-wiping');wipeBusy=false}})
+ .to(path,{scaleX:1,duration:.85,ease:'power3.inOut'})
+ .add(()=>{body.dataset.palette=palette;const theme=document.querySelector('meta[name="theme-color"]');if(theme)theme.content=target.bg})
+ .to(path,{scaleX:0,transformOrigin:'right center',duration:.72,ease:'power3.inOut'});
+}
+function initMotion(){
+ if(reduced||!window.gsap||!window.ScrollTrigger){document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));return}
+ gsap.registerPlugin(ScrollTrigger);
+ document.querySelectorAll('main > section').forEach(section=>{const key=[...section.classList].find(c=>paletteBySection[c]);if(!key)return;ScrollTrigger.create({trigger:section,start:'top 58%',end:'bottom 42%',onEnter:()=>applyScrollPalette(key),onEnterBack:()=>applyScrollPalette(key),invalidateOnRefresh:true})});
+ gsap.utils.toArray('.reveal').forEach((el)=>{gsap.fromTo(el,{autoAlpha:0,y:34},{autoAlpha:1,y:0,duration:.85,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}})});
+ gsap.utils.toArray('.project-art').forEach((el)=>gsap.fromTo(el,{clipPath:'inset(8% 8% 8% 8% round 28px)',scale:.96},{clipPath:'inset(0% 0% 0% 0% round 28px)',scale:1,duration:1,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 82%',once:true}}));
+ gsap.utils.toArray('.phone,.mini-phone').forEach((el,i)=>gsap.to(el,{y:i%2?-13:13,rotate:i%2?2:-2,duration:2.8,repeat:-1,yoyo:true,ease:'sine.inOut',delay:i*.12}));
+}
+if(document.readyState==='complete')initMotion();else window.addEventListener('load',initMotion,{once:true});
 
 dots.forEach(d=>d.addEventListener('click',()=>{setRole(Number(d.dataset.role));clearInterval(timer);if(!reduced)timer=setInterval(()=>setRole(active+1),3800)}));
 if(!reduced)timer=setInterval(()=>setRole(active+1),3800);
 document.querySelectorAll('.faq-q').forEach(q=>q.addEventListener('click',()=>{const item=q.parentElement,open=item.classList.toggle('open');q.setAttribute('aria-expanded',String(open));q.lastElementChild.textContent=open?'−':'+'}));
 const menu=document.getElementById('menu'),nav=document.getElementById('navlinks');menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'Close ×':'Menu +';nav.classList.toggle('open',open)});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='Menu +'}));
 document.getElementById('year').textContent=new Date().getFullYear();
-if('IntersectionObserver'in window&&!reduced){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))}else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
+if(reduced||!window.gsap)document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
 </script>
 </body></html>
