@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#c9f3e5">
+  <meta name="theme-color" content="#f59bb5">
   <meta name="description" content="Maknojiya Abidali is a Flutter Developer building useful, responsive and reliable mobile experiences. Explore selected app projects and get in touch.">
   <meta property="og:title" content="Maknojiya Abidali — Flutter Developer">
   <meta property="og:description" content="Thoughtful mobile experiences, built with Flutter.">
@@ -29,6 +29,31 @@
     @media(max-width:650px){.wrap{width:calc(100% - 34px)}.topbar{width:calc(100% - 24px);margin:10px auto -78px;top:8px}.nav{min-height:58px;padding:8px 9px 8px 17px}.navlinks,.nav-cta{display:none}.menu{display:block}.navlinks.open{display:grid;position:absolute;top:65px;left:0;right:0;padding:12px;border-radius:20px;background:var(--paper);border:1px solid rgba(23,37,31,.12);box-shadow:0 15px 30px rgba(23,37,31,.12);grid-template-columns:1fr 1fr;gap:4px}.navlinks.open a{padding:12px;border-radius:10px}.hero{padding:126px 0 50px;min-height:0}.hero-grid{gap:8px}h1{font-size:clamp(47px,12vw,68px)}.hero-copy{font-size:13px}.hero-visual{min-height:350px}.phone{width:42%;padding:6px;border-width:4px;border-radius:23px}.phone img{border-radius:15px}.phone:before{width:52px;height:10px;top:6px}.phone-one{left:9%;top:36px}.phone-two{right:9%;top:88px}.visual-sticker{left:1%;bottom:18px;font-size:9px;padding:10px 12px}.visual-caption{right:0;bottom:10px;font-size:8px}.proof-row{grid-template-columns:1fr;gap:14px}.proof-item{padding:2px 0 2px 15px}.section{padding:76px 0}.section-head{margin-bottom:27px}.project,.project:nth-child(even){grid-template-columns:1fr}.project:nth-child(even) .project-art{order:0}.project-art{min-height:230px;padding:22px}.project-art img{max-height:230px}.project-copy{padding:26px 23px}.project h3{font-size:30px}.cap-grid{grid-template-columns:1fr}.cap{min-height:0;padding:23px}.cap h3{margin-top:16px}.about-copy{font-size:14px}.steps{gap:10px}.step{padding:18px 15px}.step h3{margin-top:20px}.contact{padding:76px 0}.contact-panel{display:block}.contact h2{font-size:clamp(39px,10vw,58px)}.footer-row{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}}
     @media(max-width:380px){.actions .btn{width:100%}.hero-visual{min-height:310px}.project-art{min-height:195px}.steps{grid-template-columns:1fr}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+    /* Jellico-inspired interactive hero */
+    .hero-jellico{--hero-bg:#f59bb5;--hero-ink:#4b1027;--hero-accent:#7b183c;background:var(--hero-bg);color:var(--hero-ink);min-height:790px;padding:145px 0 34px;display:flex;align-items:center;justify-content:center;text-align:center;transition:background-color .75s ease;color .5s ease;position:relative;isolation:isolate}
+    .hero-jellico[data-palette="yellow"]{--hero-bg:#ffd64c;--hero-ink:#4a3300;--hero-accent:#765000}
+    .hero-jellico[data-palette="mint"]{--hero-bg:#a9e5c9;--hero-ink:#153f31;--hero-accent:#17664b}
+    .hero-jellico[data-palette="lavender"]{--hero-bg:#c9baff;--hero-ink:#30204f;--hero-accent:#56368c}
+    .hero-inner{width:min(1120px,calc(100% - 42px));margin:auto;position:relative;z-index:1}
+    .hero-eyebrow{display:flex;justify-content:center;align-items:center;gap:10px;font-size:10px;font-weight:800;letter-spacing:.14em}
+    .hero-eyebrow .dot{background:var(--hero-accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--hero-accent) 14%,transparent)}
+    .hero-question{font:800 clamp(30px,4.4vw,58px)/1.05 var(--display);letter-spacing:-.075em;margin:24px 0 9px;max-width:none}
+    .hero-subtitle{font-size:12px;line-height:1.65;margin:0;color:color-mix(in srgb,var(--hero-ink) 78%,transparent)}
+    .hero-stage{height:390px;max-width:1000px;margin:2px auto 0;position:relative;display:flex;align-items:center;justify-content:center;isolation:isolate}
+    .hero-word-wrap{position:relative;z-index:4;width:100%;padding:0 12px;pointer-events:none}
+    .hero-word{display:block;color:#fffaf0;font:800 clamp(58px,10.5vw,142px)/.95 var(--display);letter-spacing:-.095em;white-space:nowrap;text-shadow:0 5px 0 rgba(65,20,37,.025);transition:opacity .25s,transform .35s;overflow-wrap:normal}
+    .hero-word.changing{opacity:0;transform:translateY(14px) scale(.98)}
+    .hero-phone{position:absolute;width:170px;padding:7px;border:4px solid #281d23;border-radius:25px;background:#281d23;box-shadow:0 25px 55px rgba(45,15,28,.2);overflow:hidden;z-index:2;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+    .hero-phone img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px}
+    .hero-phone-a{left:17%;top:36px;transform:rotate(-12deg)}.hero-phone-b{right:17%;bottom:18px;transform:rotate(11deg)}
+    .hero-stage:hover .hero-phone-a{transform:translateY(-9px) rotate(-15deg)}.hero-stage:hover .hero-phone-b{transform:translateY(9px) rotate(14deg)}
+    .hero-spark{position:absolute;color:var(--hero-accent);z-index:3;font-size:36px;animation:sparkFloat 4s ease-in-out infinite}.hero-spark-one{left:12%;top:35%}.hero-spark-two{right:12%;top:23%;animation-delay:-2s}
+    @keyframes sparkFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(18deg)}}
+    .hero-bottom{display:flex;align-items:center;justify-content:space-between;gap:18px;max-width:900px;margin:0 auto}.hero-caption,.hero-count{font-size:9px;font-weight:800;letter-spacing:.1em}.hero-pill{display:inline-flex;gap:18px;align-items:center;padding:12px 19px;border-radius:999px;background:var(--hero-accent);color:white;font-size:11px;font-weight:800;transition:transform .2s}.hero-pill:hover{transform:translateY(-3px)}.hero-pill span{font-size:15px}
+    .hero-role-picker{display:flex;justify-content:center;gap:9px;margin-top:23px}.role-dot{width:8px;height:8px;padding:0;border:1px solid var(--hero-accent);border-radius:50%;background:transparent;cursor:pointer;transition:all .25s}.role-dot.active{width:25px;border-radius:99px;background:var(--hero-accent)}
+    @media(max-width:700px){.hero-jellico{min-height:690px;padding:125px 0 28px}.hero-inner{width:calc(100% - 30px)}.hero-question{font-size:clamp(29px,7.5vw,42px)}.hero-stage{height:330px;margin-top:12px}.hero-word{font-size:clamp(45px,11vw,78px);white-space:normal}.hero-phone{width:118px;border-radius:19px;padding:5px}.hero-phone img{border-radius:12px}.hero-phone-a{left:5%;top:35px}.hero-phone-b{right:5%;bottom:20px}.hero-spark-one{left:3%;font-size:25px}.hero-spark-two{right:4%;font-size:25px}.hero-bottom{flex-direction:column;gap:14px}.hero-caption,.hero-count{font-size:8px}.hero-role-picker{margin-top:18px}}
+    @media(prefers-reduced-motion:reduce){.hero-jellico,.hero-word,.hero-phone,.hero-spark,.role-dot{transition:none!important;animation:none!important}}
   </style>
 </head>
 <body>
@@ -43,19 +68,27 @@
     </nav>
   </header>
   <main id="home">
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-content">
-          <div class="eyebrow"><span class="dot"></span> FLUTTER DEVELOPER · GUJARAT, INDIA</div>
-          <h1>I build mobile apps that make life <em>easier.</em></h1>
-          <p class="hero-copy">I'm Maknojiya Abidali. I turn product ideas into useful, responsive and reliable mobile experiences — from thoughtful interfaces to the integrations that make an app work.</p>
-          <div class="actions"><a class="btn btn-dark" href="#work">Explore my work ↗</a><a class="btn btn-light" href="#contact">Let's talk</a><a class="btn btn-light" href="assets/Maknojiya_Abidali_CV.pdf" download>Download CV ↓</a></div>
-          <div class="hero-meta">FLUTTER · DART · MOBILE PRODUCT DEVELOPMENT</div>
+    <section class="hero hero-jellico" data-palette="pink" aria-label="Introduction">
+      <div class="hero-inner">
+        <div class="hero-eyebrow"><span class="dot"></span> INDEPENDENT FLUTTER DEVELOPER · INDIA</div>
+        <h1 class="hero-question">What do you want to build?</h1>
+        <p class="hero-subtitle">I turn ideas into thoughtful digital experiences.<br>From the first screen to the final release.</p>
+        <div class="hero-stage">
+          <div class="hero-phone hero-phone-a"><img src="assets/easybalance-showcase.webp" alt="EasyBalance app interface"></div>
+          <div class="hero-phone hero-phone-b"><img src="assets/nntravel-showcase.webp" alt="NNTravel app interface"></div>
+          <div class="hero-word-wrap"><span class="hero-word" id="heroWord" aria-live="polite">Flutter Developer</span></div>
+          <span class="hero-spark hero-spark-one">✳</span><span class="hero-spark hero-spark-two">✦</span>
         </div>
-        <div class="hero-visual" aria-label="Screenshots from EasyBalance and NNTravel mobile applications">
-          <div class="phone phone-one"><img src="assets/easybalance-showcase.webp" alt="EasyBalance mobile application screens"></div>
-          <div class="phone phone-two"><img src="assets/nntravel-showcase.webp" alt="NNTravel mobile application screens"></div>
-          <div class="visual-sticker">Made for real people ✳</div><div class="visual-caption">A FEW THINGS I'VE BUILT ↗</div>
+        <div class="hero-bottom">
+          <span class="hero-caption">DESIGN MINDED. DETAIL DRIVEN. BUILT WITH FLUTTER.</span>
+          <a class="hero-pill" href="#work">Explore my work <span>↗</span></a>
+          <span class="hero-count" id="heroCount">01 / 04</span>
+        </div>
+        <div class="hero-role-picker" aria-label="Explore my roles">
+          <button class="role-dot active" type="button" data-role="0" aria-label="Flutter Developer"></button>
+          <button class="role-dot" type="button" data-role="1" aria-label="App Creator"></button>
+          <button class="role-dot" type="button" data-role="2" aria-label="UI Engineer"></button>
+          <button class="role-dot" type="button" data-role="3" aria-label="Problem Solver"></button>
         </div>
       </div>
     </section>
@@ -109,6 +142,16 @@
     menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-expanded',String(!open));menu.textContent=open?'Menu +':'Close ×';nav?.classList.toggle('open',!open)});
     nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu?.setAttribute('aria-expanded','false');if(menu)menu.textContent='Menu +'}));
     if('IntersectionObserver'in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))}else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('is-visible'));
+
+    const hero=document.querySelector('.hero-jellico'),heroWord=document.getElementById('heroWord'),heroCount=document.getElementById('heroCount');
+    if(hero&&heroWord){
+      const roles=[{word:'Flutter Developer',palette:'pink'},{word:'App Creator',palette:'yellow'},{word:'UI Engineer',palette:'mint'},{word:'Problem Solver',palette:'lavender'}];
+      const dots=[...document.querySelectorAll('.role-dot')];let activeRole=0,roleTimer;
+      const showRole=(index)=>{activeRole=(index+roles.length)%roles.length;heroWord.classList.add('changing');window.setTimeout(()=>{hero.dataset.palette=roles[activeRole].palette;heroWord.textContent=roles[activeRole].word;heroWord.classList.remove('changing');if(heroCount)heroCount.textContent=String(activeRole+1).padStart(2,'0')+' / 04';dots.forEach((dot,i)=>{dot.classList.toggle('active',i===activeRole);dot.setAttribute('aria-pressed',String(i===activeRole))})},220)};
+      const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      dots.forEach((dot)=>dot.addEventListener('click',()=>{showRole(Number(dot.dataset.role));if(roleTimer)window.clearInterval(roleTimer);if(!reduced)roleTimer=window.setInterval(()=>showRole(activeRole+1),3600)}));
+      if(!reduced)roleTimer=window.setInterval(()=>showRole(activeRole+1),3600);
+    }
   </script>
 </body>
 </html>
