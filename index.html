@@ -1,266 +1,168 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Abid Ali — Flutter developer building polished cross-platform mobile experiences for agencies and product teams." />
-<title>Abid Ali — Flutter Developer</title>
-<style>
-:root{--bg:#090d17;--panel:#111827;--panel2:#151e2e;--text:#f4f7fb;--muted:#a7b2c5;--teal:#4ce5d2;--purple:#9b8cff;--line:rgba(255,255,255,.11)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#172445 0,transparent 42%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6;overflow-x:hidden}
-a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid var(--teal);outline-offset:4px;border-radius:5px}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.nav{display:flex;align-items:center;justify-content:space-between;padding:23px 0}.logo{font-size:18px;font-weight:800;letter-spacing:-.04em;white-space:nowrap}.logo span{color:var(--teal)}.navlinks{display:flex;gap:25px;color:var(--muted);font-size:14px}.navlinks a:hover{color:var(--teal)}.pill{border:1px solid var(--line);padding:10px 15px;border-radius:999px;font-size:13px}
-.hero{min-height:660px;display:grid;grid-template-columns:1.12fr .88fr;gap:45px;align-items:center;padding:60px 0 95px}.eyebrow{display:inline-flex;gap:9px;align-items:center;color:var(--teal);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 18px var(--teal);animation:pulse 1.8s infinite}
-h1{font-size:clamp(44px,7vw,76px);line-height:1.02;letter-spacing:-.065em;margin:22px 0}.gradient{background:linear-gradient(100deg,var(--teal),#a9fff5 45%,var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}.lead{font-size:18px;color:var(--muted);max-width:620px}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;gap:9px;border-radius:12px;padding:14px 19px;font-weight:750;font-size:14px;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-3px)}.primary{background:var(--teal);color:#06111a;box-shadow:0 8px 35px #4ce5d22b}.secondary{border:1px solid var(--line);background:#ffffff05}.micro{font-size:12px;color:var(--muted);margin-top:20px}
-.visual{position:relative;min-height:410px;display:grid;place-items:center}.orb{position:absolute;width:330px;height:330px;border-radius:50%;background:linear-gradient(135deg,#4ce5d21c,#9b8cff22);filter:blur(2px);animation:float 7s ease-in-out infinite}.orbit{position:absolute;width:340px;height:340px;border:1px solid #ffffff20;border-radius:50%;animation:spin 22s linear infinite}.orbit:before{content:"";position:absolute;top:42px;left:35px;width:12px;height:12px;border-radius:50%;background:var(--teal);box-shadow:0 0 22px var(--teal)}.orbit.two{width:420px;height:420px;border-style:dashed;opacity:.55;animation-direction:reverse}.codecard{position:relative;width:min(360px,100%);border:1px solid #ffffff20;border-radius:20px;background:linear-gradient(145deg,#18243aee,#0d1320ee);padding:22px;box-shadow:0 30px 90px #0008;transform:rotate(-3deg);animation:float 6s ease-in-out infinite}.dots{display:flex;gap:6px;margin-bottom:20px}.dots i{width:7px;height:7px;border-radius:50%;background:#65718a}.code{font:13px/2 ui-monospace,SFMono-Regular,Consolas,monospace;color:#d7e4f7}.code .p{color:var(--purple)}.code .g{color:var(--teal)}.code .y{color:#f4cf7a}.float-tag{position:absolute;border:1px solid var(--line);background:#121b2aee;padding:11px 14px;border-radius:13px;font-size:12px;box-shadow:0 15px 40px #0005}.tag1{top:45px;right:-5px}.tag2{bottom:43px;left:-8px}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:18px;background:#ffffff04;overflow:hidden;margin-top:-18px}.metric{padding:22px 25px}.metric+.metric{border-left:1px solid var(--line)}.metric strong{display:block;font-size:23px;letter-spacing:-.04em}.metric span{font-size:12px;color:var(--muted)}
-section{padding:95px 0}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:32px}.kicker{color:var(--teal);font-size:11px;letter-spacing:.16em;font-weight:800;text-transform:uppercase}.sectionhead h2{font-size:clamp(30px,4vw,45px);line-height:1.08;letter-spacing:-.05em;margin:9px 0 0}.sectionhead p{max-width:430px;color:var(--muted);margin:0}
-.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.project{padding:25px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#ffffff08,#ffffff02);transition:transform .25s,border-color .25s;overflow:hidden;position:relative}.project:hover{transform:translateY(-5px);border-color:#4ce5d266}.projecttop{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.projecticon{width:47px;height:47px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#4ce5d225,#9b8cff30);font-size:22px}.tag{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);border:1px solid #4ce5d244;border-radius:999px;padding:6px 9px}.project h3{font-size:22px;letter-spacing:-.03em;margin:0 0 8px}.project p{color:var(--muted);font-size:14px;margin:0 0 18px}.chips{display:flex;gap:7px;flex-wrap:wrap}.chips span{font-size:11px;color:#d1d9e6;background:#ffffff0a;padding:5px 8px;border-radius:7px}
-.projectvisual{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;object-position:center;border:1px solid var(--line);border-radius:13px;margin:-3px 0 22px;background:#fff}
-.projectvisual[src$="skynet-showcase.webp"]{clip-path:inset(2.8% 2.4% 4% 2.6% round 12px);}
-.social-links{display:flex;gap:14px;flex-wrap:wrap}.social-links a:hover{color:var(--teal)}@media(max-width:800px){.projectvisual{height:auto;min-height:0;aspect-ratio:auto;object-fit:contain}}
-.services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.service{padding:24px;border-radius:17px;border:1px solid var(--line);background:#ffffff04}.service .num{font-size:12px;color:var(--teal);font-weight:800}.service h3{margin:17px 0 7px;font-size:18px}.service p{margin:0;color:var(--muted);font-size:13px}
-.stack{display:flex;flex-wrap:wrap;gap:10px}.stack span{border:1px solid var(--line);background:#ffffff05;padding:12px 15px;border-radius:11px;color:#dbe5f4;font-size:13px}
-.process{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.step{border-top:1px solid #4ce5d266;padding-top:17px}.step b{font-size:13px;color:var(--teal)}.step h3{font-size:17px;margin:8px 0}.step p{font-size:13px;color:var(--muted);margin:0}
-.cta{padding:45px;border-radius:24px;border:1px solid #4ce5d244;background:radial-gradient(ellipse at 90% 0%,#4ce5d21c,transparent 45%),linear-gradient(135deg,#151e2e,#0f1522);display:flex;align-items:center;justify-content:space-between;gap:30px}.cta h2{font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-.05em;margin:8px 0}.cta p{color:var(--muted);max-width:560px}
-footer{padding:30px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.footrow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:translateY(0)}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(-1deg)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{opacity:.45;box-shadow:0 0 5px var(--teal)}}
-@media(max-width:800px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding:50px 0 70px;gap:20px}.visual{min-height:360px}.orbit.two{width:330px;height:330px}.orbit{width:280px;height:280px}.orb{width:270px;height:270px}.tag1{right:0}.tag2{left:0}.metrics{grid-template-columns:1fr}.metric+.metric{border-left:0;border-top:1px solid var(--line)}.metric{padding:15px 20px}.sectionhead{display:block}.sectionhead p{margin-top:15px}.projects,.services{grid-template-columns:1fr}.process{grid-template-columns:repeat(2,1fr)}.cta{padding:28px;display:block}.cta .btn{margin-top:10px}section{padding:70px 0}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
-
-/* Clean, cohesive portfolio theme — shared presentation only; project screenshot assets remain untouched. */
-:root{
-  --bg:#F7F8FA;--panel:#FFFFFF;--panel2:#F1F5F9;--text:#111827;--muted:#64748B;
-  --teal:#2563EB;--purple:#2563EB;--line:#E5E7EB;
-}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{background:#F7F8FA;color:#111827;line-height:1.65}
-a:focus-visible{outline:2px solid #2563EB;outline-offset:4px}
-.wrap{width:min(1160px,calc(100% - 48px))}
-.nav{padding:22px 0}
-.logo{color:#111827}
-.logo span{color:#2563EB}
-.navlinks{color:#64748B}
-.navlinks a:hover{color:#2563EB}
-.pill{border-color:#DCE2EA;background:#FFFFFF;color:#1F2937;transition:border-color .2s,background .2s}
-.pill:hover{border-color:#93B4F8;background:#EFF6FF}
-.hero{min-height:590px;gap:48px;padding:54px 0 76px}
-.eyebrow,.kicker{color:#2563EB}
-.dot{background:#2563EB;box-shadow:0 0 0 4px #DBEAFE;animation:none}
-h1{color:#111827;letter-spacing:-.055em}
-.gradient{background:none;color:#2563EB;-webkit-text-fill-color:#2563EB}
-.lead{color:#4B5563}
-.btn{border-radius:12px;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px)}
-.primary{background:#2563EB;color:#FFFFFF;box-shadow:0 5px 14px #2563EB20}
-.primary:hover{background:#1D4ED8;box-shadow:0 8px 20px #2563EB2A}
-.secondary{border:1px solid #DCE2EA;background:#FFFFFF;color:#1F2937}
-.secondary:hover{border-color:#93B4F8;background:#EFF6FF}
-.micro{color:#64748B}
-.visual{min-height:390px}
-.orb{width:300px;height:300px;background:#EAF1FF;filter:none;opacity:.9}
-.orbit{width:320px;height:320px;border-color:#DCE6F7;animation:none}
-.orbit:before{background:#2563EB;box-shadow:none}
-.orbit.two{width:385px;height:385px;border-style:solid;opacity:.6;animation:none}
-.codecard{width:min(360px,100%);border:1px solid #E1E7EF;border-radius:20px;background:#FFFFFF;padding:23px;box-shadow:0 18px 45px #0F172A12;transform:none;animation:none}
-.dots i{background:#CBD5E1}
-.code{color:#334155}
-.code .p{color:#2563EB}.code .g{color:#0F766E}.code .y{color:#B45309}
-.float-tag{border:1px solid #E2E8F0;background:#FFFFFF;color:#334155;box-shadow:0 8px 24px #0F172A0D}
-.tag1{top:40px;right:-2px}.tag2{bottom:35px;left:-2px}
-.metrics{border:1px solid #E5E7EB;border-radius:18px;background:#FFFFFF;box-shadow:0 4px 16px #0F172A05;margin-top:-12px}
-.metric{padding:24px 26px}
-.metric+.metric{border-left:1px solid #E5E7EB}
-.metric strong{color:#111827}.metric span{color:#64748B}
-section{padding:82px 0}
-.sectionhead{margin-bottom:30px}
-.sectionhead h2{color:#111827}
-.sectionhead p{color:#64748B}
-.projects{gap:22px}
-.project{padding:24px;border:1px solid #E5E7EB;border-radius:18px;background:#FFFFFF;box-shadow:0 3px 12px #0F172A04;transition:transform .22s,border-color .22s,box-shadow .22s}
-.project:hover{transform:translateY(-4px);border-color:#B8CCFA;box-shadow:0 12px 28px #0F172A0B}
-.project.featured{background:#FFFFFF;border-color:#DCE5F5}
-.project.featured:before{color:#2563EB}
-.projecttop{margin-bottom:20px}
-.projecticon{background:#EFF6FF;color:#2563EB}
-.tag{color:#1D4ED8;border-color:#DBEAFE;background:#EFF6FF}
-.project h3{color:#111827}
-.project p{color:#5B6474}
-.chips span{color:#475569;background:#F1F5F9;border:1px solid #E8EDF3}
-.projectvisual{border:1px solid #E5E7EB;border-radius:12px;background-color:#FFFFFF;box-shadow:0 2px 8px #0F172A04}
-.services{gap:18px}
-.service{padding:24px;border-radius:16px;border:1px solid #E5E7EB;background:#FFFFFF;box-shadow:0 3px 12px #0F172A04}
-.service .num{color:#2563EB}.service h3{color:#111827}.service p{color:#64748B}
-.stack span{border:1px solid #E2E8F0;background:#FFFFFF;color:#334155;border-radius:10px}
-.step{border-top:2px solid #BFDBFE}
-.step b{color:#2563EB}.step h3{color:#111827}.step p{color:#64748B}
-.cta{padding:42px;border-radius:20px;border:1px solid #DCE5F5;background:#FFFFFF;box-shadow:0 6px 24px #0F172A06}
-.cta h2{color:#111827}.cta p{color:#64748B}
-footer{border-top:1px solid #E5E7EB;color:#64748B}
-.social-links a:hover{color:#2563EB}
-.reveal{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
-.reveal.visible{opacity:1;transform:translateY(0)}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pulse{50%{opacity:1}}
-@media(max-width:800px){
- .wrap{width:min(100% - 32px,600px)}
- .hero{min-height:0;padding:42px 0 62px;gap:12px}
- .visual{min-height:330px}
- .orbit.two{width:300px;height:300px}.orbit{width:255px;height:255px}.orb{width:245px;height:245px}
- .metrics{margin-top:0}
- .metric{padding:16px 19px}
- .metric+.metric{border-left:0;border-top:1px solid #E5E7EB}
- section{padding:64px 0}
- .projects,.services{grid-template-columns:1fr}
- .project{padding:20px}
- .cta{padding:28px}
-}
-@media(max-width:420px){
- .wrap{width:calc(100% - 28px)}
- .hero{padding-top:32px}
- h1{font-size:clamp(39px,11vw,52px)}
- .visual{min-height:300px}
- .codecard{padding:18px}
- .code{font-size:12px}
- .float-tag{font-size:11px;padding:9px 11px}
- .process{gap:20px 14px}
-}
-@media(prefers-reduced-motion:reduce){
- *,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
- .reveal{opacity:1;transform:none}
-}
-
-
-/* Accessible mobile navigation */
-.menu-toggle{display:none;align-items:center;justify-content:center;gap:8px;padding:9px 13px;border:1px solid #DCE2EA;border-radius:11px;background:#FFFFFF;color:#1F2937;font-family:inherit;font-size:13px;font-weight:600;line-height:1.2;cursor:pointer}
-.menu-toggle:focus-visible,.mobile-nav a:focus-visible{outline:2px solid #2563EB;outline-offset:3px}
-.mobile-nav{display:none}
-.mobile-nav[hidden]{display:none!important}
-@media(max-width:800px){
- .nav{flex-wrap:wrap;row-gap:12px}
- .menu-toggle{display:inline-flex}
- .mobile-nav:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex-basis:100%;padding:12px;border:1px solid #E5E7EB;border-radius:14px;background:#FFFFFF;box-shadow:0 8px 20px #0F172A0A}
- .mobile-nav a{display:block;padding:10px 12px;border-radius:9px;background:#F8FAFC;color:#334155;font-size:14px;font-weight:600}
- .mobile-nav a:hover{background:#EFF6FF;color:#1D4ED8}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="Maknojiya Abidali — Flutter developer building thoughtful, reliable mobile experiences with Flutter and Dart.">
+  <title>Maknojiya Abidali — Flutter Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#080b12;--surface:#0e131d;--surface-2:#121a27;--text:#f3f6fb;--muted:#98a4b7;--soft:#c7d0df;--line:rgba(190,205,228,.13);--mint:#8cf2d0;--mint-2:#44cba8;--violet:#a89bff;--mono:"DM Mono",monospace;--sans:"Manrope",sans-serif;--max:1160px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 80% -10%,rgba(87,111,179,.19),transparent 38%),radial-gradient(ellipse at 0% 38%,rgba(62,190,159,.07),transparent 32%),linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:auto,auto,56px 56px,56px 56px}
+    a{color:inherit;text-decoration:none}button,a{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible{outline:2px solid var(--mint);outline-offset:4px;border-radius:8px}.container{width:min(var(--max),calc(100% - 48px));margin:auto}
+    .topbar{position:sticky;top:0;z-index:20;border-bottom:1px solid transparent;background:rgba(8,11,18,.78);backdrop-filter:blur(18px);transition:border-color .2s}.topbar.scrolled{border-color:var(--line)}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-weight:800;font-size:17px;letter-spacing:-.06em}.brand-mark{color:var(--mint)}.nav-links{display:flex;align-items:center;gap:30px;color:var(--muted);font-size:12px}.nav-links a{transition:color .2s}.nav-links a:hover{color:var(--mint)}.nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:10px;font-size:12px;font-weight:800;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}.nav-cta{padding:11px 15px;border:1px solid rgba(140,242,208,.35);color:var(--mint);background:rgba(140,242,208,.06)}.nav-cta:hover{background:rgba(140,242,208,.12)}.menu-button{display:none;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text);padding:9px 12px;font:inherit;font-size:12px}
+    .hero{min-height:680px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:50px;padding:92px 0 76px}.eyebrow,.overline{font:11px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--mint)}.eyebrow{display:flex;align-items:center;gap:10px}.live-dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 16px var(--mint)}h1{font-size:clamp(48px,6.5vw,82px);line-height:1.04;letter-spacing:-.075em;margin:24px 0 20px;font-weight:700}.gradient{background:linear-gradient(100deg,var(--mint),#c1ffe9 48%,var(--violet));color:transparent;background-clip:text;-webkit-background-clip:text}.hero-copy{max-width:620px;color:var(--muted);font-size:15px;line-height:1.9}.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.button{padding:14px 18px}.button-primary{background:var(--mint);color:#07110f;box-shadow:0 8px 28px rgba(68,203,168,.16)}.button-primary:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(68,203,168,.25)}.button-ghost{border:1px solid var(--line);background:rgba(255,255,255,.025);color:var(--soft)}.button-ghost:hover{transform:translateY(-3px);border-color:rgba(140,242,208,.4)}.hero-note{margin-top:20px;color:#718096;font:10px var(--mono);letter-spacing:.04em}
+    .hero-art{min-height:460px;position:relative;display:grid;place-items:center;isolation:isolate}.halo{position:absolute;width:370px;height:370px;border-radius:50%;background:radial-gradient(circle,rgba(91,225,186,.16),rgba(132,124,255,.08) 48%,transparent 70%);filter:blur(5px);z-index:-1}.ring{position:absolute;width:360px;height:360px;border:1px solid rgba(140,242,208,.16);border-radius:50%;animation:rotate 32s linear infinite}.ring:after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 20px var(--mint);top:43px;left:66px}.ring.ring-two{width:440px;height:440px;border-style:dashed;border-color:rgba(168,155,255,.16);animation-direction:reverse}.terminal{width:min(390px,100%);border:1px solid rgba(197,215,241,.2);border-radius:17px;background:linear-gradient(145deg,rgba(20,30,46,.97),rgba(10,15,24,.98));box-shadow:0 35px 100px rgba(0,0,0,.48);overflow:hidden;transform:rotate(-2deg);animation:drift 7s ease-in-out infinite}.terminal-bar{height:43px;padding:0 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);color:#718096;font:10px var(--mono)}.window-dots{display:flex;gap:6px}.window-dots i{width:7px;height:7px;border-radius:50%;background:#48566a}.terminal-body{padding:23px 22px 26px;font:12px/2.1 var(--mono);color:#c5d1e1}.terminal-body .comment{color:#718096}.terminal-body .key{color:var(--violet)}.terminal-body .value{color:var(--mint)}.terminal-body .plain{color:#e4ebf5}.terminal-foot{display:flex;align-items:center;justify-content:space-between;padding:12px 17px;border-top:1px solid var(--line);color:#8e9bb0;font:9px var(--mono)}.float-chip{position:absolute;padding:10px 13px;border:1px solid var(--line);border-radius:9px;background:rgba(14,20,31,.92);box-shadow:0 14px 35px rgba(0,0,0,.28);font:10px var(--mono);color:#d4deec}.chip-a{top:48px;right:0}.chip-b{bottom:49px;left:-2px}.chip-c{bottom:8px;right:28px;color:var(--mint)}
+    .proof{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.018);overflow:hidden}.proof-item{padding:22px 25px}.proof-item+.proof-item{border-left:1px solid var(--line)}.proof-title{display:block;font-size:15px;font-weight:800;letter-spacing:-.03em}.proof-desc{display:block;margin-top:4px;color:var(--muted);font-size:11px}
+    section.content-section{padding:104px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:34px}.section-head h2{font-size:clamp(31px,4.3vw,49px);line-height:1.1;letter-spacing:-.065em;margin:12px 0 0}.section-intro{max-width:440px;color:var(--muted);font-size:12px;line-height:1.9;margin:0 0 4px}.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.project{position:relative;overflow:hidden;padding:16px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,rgba(19,27,40,.92),rgba(12,17,26,.96));transition:transform .25s,border-color .25s,box-shadow .25s}.project:hover{transform:translateY(-5px);border-color:rgba(140,242,208,.36);box-shadow:0 20px 45px rgba(0,0,0,.22)}.project-image{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;border:1px solid rgba(255,255,255,.08);border-radius:9px;background:#f8fafc}.project-image[src$="skynet-showcase.webp"]{clip-path:inset(2.8% 2.4% 4% 2.6% round 9px)}.project-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:17px 2px 10px}.project-type{font:9px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--mint)}.project-index{font:10px var(--mono);color:#65748a}.project h3{font-size:20px;letter-spacing:-.045em;margin:0 2px 7px}.project p{margin:0 2px 15px;color:var(--muted);font-size:11px;line-height:1.85}.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 2px 3px}.tags span{border:1px solid rgba(190,205,228,.12);border-radius:5px;padding:5px 8px;color:#b6c2d4;background:rgba(255,255,255,.025);font:9px var(--mono)}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.service{padding:23px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.018);transition:border-color .2s,transform .2s}.service:hover{border-color:rgba(140,242,208,.32);transform:translateY(-3px)}.service-number{font:10px var(--mono);color:var(--mint)}.service-icon{width:37px;height:37px;margin:21px 0 14px;display:grid;place-items:center;border:1px solid rgba(140,242,208,.2);border-radius:10px;color:var(--mint);background:rgba(140,242,208,.06);font-size:16px}.service h3{font-size:15px;margin:0 0 7px;letter-spacing:-.03em}.service p{font-size:11px;color:var(--muted);line-height:1.85;margin:0}
+    .toolkit{display:grid;grid-template-columns:.7fr 1.3fr;gap:55px;align-items:start}.toolkit-copy h2{font-size:clamp(31px,4vw,46px);line-height:1.12;letter-spacing:-.06em;margin:12px 0}.toolkit-copy p{color:var(--muted);font-size:12px;line-height:1.9}.skill-groups{display:grid;gap:20px}.skill-group{padding-bottom:18px;border-bottom:1px solid var(--line)}.skill-label{display:block;margin-bottom:11px;color:#718096;font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase}.skill-list{display:flex;flex-wrap:wrap;gap:8px}.skill-list span{padding:9px 12px;border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.025);font-size:10px;color:#d0d9e6}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.step{padding-top:15px;border-top:1px solid rgba(140,242,208,.35)}.step-num{color:var(--mint);font:10px var(--mono)}.step h3{font-size:14px;margin:10px 0 6px}.step p{font-size:10px;color:var(--muted);line-height:1.8;margin:0}
+    .contact-panel{position:relative;overflow:hidden;padding:48px;border:1px solid rgba(140,242,208,.23);border-radius:18px;background:radial-gradient(ellipse at 95% 0%,rgba(140,242,208,.13),transparent 40%),linear-gradient(135deg,#121d2b,#0d131e)}.contact-panel:after{content:"";position:absolute;width:260px;height:260px;right:-100px;bottom:-160px;border:1px solid rgba(140,242,208,.13);border-radius:50%;box-shadow:0 0 0 25px rgba(140,242,208,.025),0 0 0 50px rgba(140,242,208,.02)}.contact-panel h2{font-size:clamp(32px,4.5vw,52px);line-height:1.08;letter-spacing:-.065em;margin:13px 0}.contact-panel p{max-width:570px;color:var(--muted);font-size:12px;line-height:1.9}.contact-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}.contact-email{display:inline-block;margin-top:18px;color:var(--mint);font:11px var(--mono)}
+    footer{padding:28px 0 35px;border-top:1px solid var(--line);color:#718096;font-size:10px}.footer-row{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-links{display:flex;gap:17px}.footer-links a:hover{color:var(--mint)}
+    .reveal{opacity:0;transform:translateY(17px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+    @keyframes rotate{to{transform:rotate(360deg)}}@keyframes drift{0%,100%{translate:0 0;rotate:-1deg}50%{translate:0 -10px;rotate:0deg}}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;gap:20px;padding:70px 0 58px}.hero-art{min-height:420px}.section-head{display:block}.section-intro{margin-top:15px}.toolkit{grid-template-columns:1fr;gap:25px}.services{grid-template-columns:1fr 1fr}.steps{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:650px){.container{width:calc(100% - 34px)}.nav{height:68px}.nav-links,.nav-cta{display:none}.menu-button{display:inline-flex}.nav-links.open{position:absolute;top:67px;left:17px;right:17px;display:grid;grid-template-columns:1fr 1fr;gap:0;padding:10px;border:1px solid var(--line);border-radius:12px;background:#0e131d;box-shadow:0 18px 40px rgba(0,0,0,.4)}.nav-links.open a{padding:12px;border-radius:7px}.nav-links.open a:hover{background:rgba(140,242,208,.06)}.hero{padding:56px 0 44px;min-height:0}h1{font-size:clamp(46px,12vw,66px)}.hero-copy{font-size:13px}.hero-art{min-height:350px}.ring{width:280px;height:280px}.ring.ring-two{width:340px;height:340px}.halo{width:290px;height:290px}.terminal{width:min(350px,92%)}.terminal-body{padding:18px;font-size:10px}.chip-a{top:10px;right:0}.chip-b{bottom:20px;left:0}.chip-c{bottom:0;right:15px}.proof{grid-template-columns:1fr}.proof-item{padding:16px 19px}.proof-item+.proof-item{border-left:0;border-top:1px solid var(--line)}section.content-section{padding:72px 0}.projects,.services{grid-template-columns:1fr}.project{padding:13px}.project-image{aspect-ratio:16/10}.steps{gap:22px 14px}.contact-panel{padding:29px 23px}.footer-row{align-items:flex-start;flex-direction:column}}
+    @media(max-width:390px){.hero-actions .button{width:100%}.hero-art{min-height:320px}.terminal-body{font-size:9px}.float-chip{font-size:8px;padding:8px 9px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+  </style>
 </head>
 <body>
-<header class="wrap nav">
-  <a class="logo" href="#top" aria-label="Abid Ali home">Abid Ali<span>.</span></a>
-  <nav class="navlinks" aria-label="Primary navigation"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
-  <button class="menu-toggle" type="button" aria-controls="mobile-navigation" aria-expanded="false" aria-label="Open menu"><span aria-hidden="true">☰</span><span>Menu</span></button>
-  <a class="pill" href="#contact">Let’s talk ↗</a>
-  <nav class="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" hidden><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
-</header>
-<main id="top" class="wrap">
-  <section class="hero">
-    <div>
-      <div class="eyebrow"><span class="dot"></span> Flutter developer · Open to collaborations</div>
-      <h1>Building mobile<br>experiences that<br><span class="gradient">feel effortless.</span></h1>
-      <p class="lead">I’m Abid Ali. I help agencies and product teams build, improve, and ship cross-platform mobile apps with Flutter — from responsive UI to API-powered features.</p>
-      <div class="actions"><a class="btn primary" href="#contact">Discuss a project <span>↗</span></a><a class="btn secondary" href="#work">Explore selected work ↓</a><a class="btn secondary" href="assets/Maknojiya_Abidali_CV.pdf" download="Maknojiya_Abidali_CV.pdf">Download CV ↓</a></div>
-      <p class="micro">Agency subcontracting · Feature development · Direct client projects</p>
+  <header class="topbar" id="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Maknojiya Abidali home">MAKNOJIYA<span class="brand-mark">.</span></a>
+      <nav class="nav-links" id="navigation" aria-label="Main navigation">
+        <a href="#work">Work</a><a href="#services">What I do</a><a href="#stack">Toolkit</a><a href="#process">Process</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Let’s talk <span>↗</span></a>
+      <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="navigation">Menu +</button>
     </div>
-    <div class="visual" aria-label="Animated developer code illustration">
-      <div class="orb"></div><div class="orbit"></div><div class="orbit two"></div>
-      <div class="codecard"><div class="dots"><i></i><i></i><i></i></div><div class="code">
-        <div><span class="p">class</span> <span class="g">MobileExperience</span> {</div>
-        <div>&nbsp; <span class="p">final</span> platform = <span class="y">'Flutter'</span>;</div>
-        <div>&nbsp; <span class="p">final</span> focus = [</div>
-        <div>&nbsp;&nbsp;&nbsp; <span class="y">'Thoughtful UI'</span>,</div>
-        <div>&nbsp;&nbsp;&nbsp; <span class="y">'Reliable APIs'</span>,</div>
-        <div>&nbsp;&nbsp;&nbsp; <span class="y">'Clean delivery'</span></div>
-        <div>&nbsp; ];</div><div>}</div>
-      </div></div>
-      <div class="float-tag tag1">✦ Responsive UI</div><div class="float-tag tag2">⌘ Flutter + Dart</div>
+  </header>
+  <main id="home">
+    <div class="container">
+      <section class="hero">
+        <div class="hero-content">
+          <div class="eyebrow"><span class="live-dot"></span> FLUTTER DEVELOPER <span style="color:#65748a">/</span> AVAILABLE FOR PROJECTS</div>
+          <h1>Mobile apps,<br>built with <span class="gradient">purpose.</span></h1>
+          <p class="hero-copy">I’m Maknojiya Abidali — a Flutter developer focused on turning product ideas and designs into polished, dependable mobile experiences. From responsive interfaces to API integrations, I care about the details that make an app feel right.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#contact">Start a conversation <span>↗</span></a>
+            <a class="button button-ghost" href="#work">Explore my work <span>↓</span></a>
+            <a class="button button-ghost" href="assets/Maknojiya_Abidali_CV.pdf" download>Download CV <span>↓</span></a>
+          </div>
+          <div class="hero-note">FLUTTER · DART · PRODUCT-MINDED DEVELOPMENT</div>
+        </div>
+        <div class="hero-art" aria-label="Decorative code editor illustration">
+          <div class="halo"></div><div class="ring"></div><div class="ring ring-two"></div>
+          <div class="terminal">
+            <div class="terminal-bar"><span class="window-dots"><i></i><i></i><i></i></span><span>lib / app.dart</span><span>•••</span></div>
+            <div class="terminal-body">
+              <div class="comment">// A better experience starts here</div>
+              <div><span class="key">class</span> <span class="value">MobileApp</span> {</div>
+              <div>&nbsp;&nbsp;<span class="key">final</span> craft = [</div>
+              <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="value">'Thoughtful interfaces'</span>,</div>
+              <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="value">'Reliable integrations'</span>,</div>
+              <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="value">'Clean architecture'</span>,</div>
+              <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="value">'Useful details'</span>,</div>
+              <div>&nbsp;&nbsp;];</div>
+              <div>&nbsp;&nbsp;<span class="key">String</span> platform = <span class="value">'Flutter'</span>;</div>
+              <div>}</div>
+            </div>
+            <div class="terminal-foot"><span>● BUILDING WITH INTENTION</span><span>UTF-8&nbsp; · &nbsp;DART</span></div>
+          </div>
+          <div class="float-chip chip-a">✳ Responsive UI</div><div class="float-chip chip-b">⌘ Flutter + Dart</div><div class="float-chip chip-c">01 — 04 / craft</div>
+        </div>
+      </section>
+      <div class="proof reveal">
+        <div class="proof-item"><span class="proof-title">Cross-platform apps</span><span class="proof-desc">Android and iOS experiences with Flutter</span></div>
+        <div class="proof-item"><span class="proof-title">Connected experiences</span><span class="proof-desc">REST APIs, Firebase and payment flows</span></div>
+        <div class="proof-item"><span class="proof-title">Product-focused UI</span><span class="proof-desc">Responsive layouts and thoughtful states</span></div>
+      </div>
+
+      <section class="content-section" id="work">
+        <div class="section-head reveal"><div><div class="overline">01 / SELECTED WORK</div><h2>Built for real-world use.</h2></div><p class="section-intro">A selection of mobile app work across finance, travel, payments and everyday services. Each project represents practical product flows and hands-on Flutter implementation.</p></div>
+        <div class="projects">
+          <article class="project reveal"><img class="project-image" src="assets/easybalance-showcase.webp" alt="EasyBalance app screens showing business dashboard and bookkeeping features" loading="lazy" decoding="async"><div class="project-meta"><span class="project-type">POS & BOOKKEEPING</span><span class="project-index">01 / 06</span></div><h3>EasyBalance</h3><p>Merchant bookkeeping for tracking transactions, calculating profit and reviewing business reports. Work included Flutter features, Firebase-backed data and reconciliation logic.</p><div class="tags"><span>Flutter</span><span>Firebase</span><span>Android & iOS</span><span>Bookkeeping</span></div></article>
+          <article class="project reveal"><img class="project-image" src="assets/nntravel-showcase.webp" alt="NNTravel hotel, flight and yacht booking app screens" loading="lazy" decoding="async"><div class="project-meta"><span class="project-type">TRAVEL BOOKING</span><span class="project-index">02 / 06</span></div><h3>NNTravel</h3><p>Travel booking flows for hotel discovery, filtering, live availability, booking history and multi-currency support, built around responsive Flutter screens and API-connected data.</p><div class="tags"><span>Flutter</span><span>REST APIs</span><span>Booking flows</span><span>Multi-currency</span></div></article>
+          <article class="project reveal"><img class="project-image" src="assets/scanmyflight-showcase.webp" alt="ScanMyFlight flight booking and travel package app screens" loading="lazy" decoding="async"><div class="project-meta"><span class="project-type">FLIGHT & HOTEL SEARCH</span><span class="project-index">03 / 06</span></div><h3>ScanMyFlight</h3><p>Flight and hotel search experiences spanning price comparison, booking and itinerary management, with data-driven screens across the booking journey.</p><div class="tags"><span>Flutter</span><span>Search</span><span>Booking</span><span>Itineraries</span></div></article>
+          <article class="project reveal"><img class="project-image" src="assets/skynet-showcase.webp" alt="Skynet broadband customer dashboard and recharge screens" loading="lazy" decoding="async"><div class="project-meta"><span class="project-type">ISP CUSTOMER APP</span><span class="project-index">04 / 06</span></div><h3>Skynet</h3><p>Customer-facing ISP features for account management and subscriber services, with a focus on clear mobile workflows and responsive Flutter UI.</p><div class="tags"><span>Flutter</span><span>Customer app</span><span>Account management</span></div></article>
+          <article class="project reveal"><img class="project-image" src="assets/zoobapay-showcase.webp" alt="ZoobaPay payment app dashboard and transaction management screens" loading="lazy" decoding="async"><div class="project-meta"><span class="project-type">PAYMENTS</span><span class="project-index">05 / 06</span></div><h3>ZoobaPay</h3><p>Payment workflows for home-service installations, including service fees, payment history and reminders in a customer-facing mobile experience.</p><div class="tags"><span>Flutter</span><span>Payments</span><span>Transactions</span></div></article>
+          <article class="project reveal"><img class="project-image" src="assets/hidaya-showcase.webp" alt="Hidaya Islamic lifestyle app interface showcase" loading="lazy" decoding="async"><div class="project-meta"><span class="project-type">PRODUCT STRATEGY & UI</span><span class="project-index">06 / 06</span></div><h3>Hidaya</h3><p>Contributed to product strategy and brand/UI direction, including research, privacy-first and offline-first planning, ethical monetization considerations and a Flutter UI kit. Product in development.</p><div class="tags"><span>Product strategy</span><span>Brand identity</span><span>UI kit</span><span>Flutter</span></div></article>
+        </div>
+      </section>
+
+      <section class="content-section" id="services">
+        <div class="section-head reveal"><div><div class="overline">02 / WHAT I DO</div><h2>From first screen<br>to final polish.</h2></div><p class="section-intro">Flexible development support for product teams, agencies and founders who need an extra pair of hands to move their mobile app forward.</p></div>
+        <div class="services">
+          <article class="service reveal"><span class="service-number">01 — BUILD</span><div class="service-icon">◫</div><h3>Flutter development</h3><p>Build responsive screens, reusable widgets and complete app flows from designs, requirements or an existing codebase.</p></article>
+          <article class="service reveal"><span class="service-number">02 — CONNECT</span><div class="service-icon">⌁</div><h3>APIs & integrations</h3><p>Connect REST APIs, handle JSON models and app states, and integrate supported services into a reliable user journey.</p></article>
+          <article class="service reveal"><span class="service-number">03 — REFINE</span><div class="service-icon">✳</div><h3>UI fixes & improvements</h3><p>Improve responsiveness, resolve interface issues and polish loading, empty, success and error states.</p></article>
+        </div>
+      </section>
+
+      <section class="content-section" id="stack">
+        <div class="toolkit">
+          <div class="toolkit-copy reveal"><div class="overline">03 / THE TOOLKIT</div><h2>Tools for thoughtful delivery.</h2><p>A practical stack for building, connecting and refining cross-platform mobile products.</p></div>
+          <div class="skill-groups reveal">
+            <div class="skill-group"><span class="skill-label">CORE DEVELOPMENT</span><div class="skill-list"><span>Flutter</span><span>Dart</span><span>Provider</span><span>Reusable widgets</span><span>Responsive UI</span></div></div>
+            <div class="skill-group"><span class="skill-label">BACKEND & INTEGRATION</span><div class="skill-list"><span>REST APIs</span><span>JSON</span><span>Firebase</span><span>Firestore</span><span>FCM</span></div></div>
+            <div class="skill-group"><span class="skill-label">PRODUCT IMPLEMENTATION</span><div class="skill-list"><span>Payment flows</span><span>Localization</span><span>Dark mode</span><span>App release</span><span>Debugging</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section" id="process">
+        <div class="section-head reveal"><div><div class="overline">04 / HOW I WORK</div><h2>Small steps. Solid delivery.</h2></div><p class="section-intro">A clear, collaborative process keeps the work focused and makes progress easy to review.</p></div>
+        <div class="steps">
+          <article class="step reveal"><span class="step-num">STEP 01</span><h3>Understand</h3><p>Align on the goal, scope, requirements and existing project setup.</p></article>
+          <article class="step reveal"><span class="step-num">STEP 02</span><h3>Build</h3><p>Implement in focused, reviewable pieces that fit the codebase.</p></article>
+          <article class="step reveal"><span class="step-num">STEP 03</span><h3>Validate</h3><p>Check important flows, responsive layouts and edge cases.</p></article>
+          <article class="step reveal"><span class="step-num">STEP 04</span><h3>Deliver</h3><p>Share progress, hand over changes and communicate what’s next.</p></article>
+        </div>
+      </section>
+
+      <section class="content-section" id="contact">
+        <div class="contact-panel reveal">
+          <div class="overline">05 / HAVE A PROJECT IN MIND?</div>
+          <h2>Let’s build something<br><span class="gradient">people enjoy using.</span></h2>
+          <p>Open to Flutter development opportunities, agency collaborations, subcontracting and direct client projects. Tell me what you’re working on.</p>
+          <div class="contact-actions"><a class="button button-primary" href="mailto:abidaly.dev@gmail.com?subject=Flutter%20Project%20Enquiry">Send an email <span>↗</span></a><a class="button button-ghost" href="https://www.linkedin.com/in/maknojiya-abidali-15a3bb377/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span>↗</span></a></div>
+          <a class="contact-email" href="mailto:abidaly.dev@gmail.com">abidaly.dev@gmail.com</a>
+        </div>
+      </section>
     </div>
-  </section>
-  <div class="metrics reveal">
-    <div class="metric"><strong>Cross-platform</strong><span>One codebase, thoughtful experiences</span></div>
-    <div class="metric"><strong>API to interface</strong><span>Connecting data with usable UI</span></div>
-    <div class="metric"><strong>Team-ready</strong><span>Clear communication and handover</span></div>
-  </div>
-
-  <section id="work">
-    <div class="sectionhead reveal"><div><div class="kicker">Selected experience</div><h2>Projects with real-world flows.</h2></div><p>Selected work across bookkeeping, travel, customer services, and payments. The summaries focus on the product workflows and my contribution, without inflated metrics or unsupported claims.</p></div>
-    <div class="projects">
-      <article class="project reveal"><img class="projectvisual" src="assets/easybalance-showcase.webp" alt="EasyBalance finance app showcase with dashboard, analysis, thrift management, and side menu screens" loading="lazy" decoding="async" width="800" height="533"><div class="projecttop"><div class="projecticon">▣</div><span class="tag">POS & Bookkeeping</span></div><h3>EasyBalance</h3><p>Merchant bookkeeping experience for tracking transactions, calculating profit, and reviewing business reports. My work included Flutter features, Firebase-backed data, and reconciliation logic. The app is reported as available on the App Store and Google Play.</p><div class="chips"><span>Flutter</span><span>Android & iOS</span><span>Firebase</span><span>Bookkeeping</span></div></article>
-      <article class="project reveal"><img class="projectvisual" src="assets/nntravel-showcase.webp" alt="NNTravel hotel, flight, and yacht booking app screens" loading="lazy" decoding="async" width="800" height="533"><div class="projecttop"><div class="projecticon">⌂</div><span class="tag">Hotel & Travel Booking</span></div><h3>NNTravel</h3><p>Travel booking flows for hotel discovery, filtering, live availability, booking history, and multi-currency support. My contribution focused on responsive Flutter screens and API-connected availability and booking data.</p><div class="chips"><span>Flutter</span><span>Booking flow</span><span>REST APIs</span><span>Multi-currency</span></div></article>
-      <article class="project reveal"><img class="projectvisual" src="assets/scanmyflight-showcase.webp" alt="ScanMyFlight flight booking, popular travel packages, and profile screens" loading="lazy" decoding="async" width="800" height="533"><div class="projecttop"><div class="projecticon">✈</div><span class="tag">Flight & Hotel Search</span></div><h3>ScanMyFlight</h3><p>Flight and hotel search flows spanning price comparison, booking, and itinerary management. I contributed to the Flutter experience and data-driven screens across the booking journey.</p><div class="chips"><span>Flutter</span><span>Search</span><span>Booking</span><span>Itineraries</span></div></article>
-      <article class="project reveal"><img class="projectvisual" src="assets/skynet-showcase.webp" alt="Skynet broadband customer dashboard, recharge, and account screens" loading="lazy" decoding="async" width="800" height="469"><div class="projecttop"><div class="projecticon">⌁</div><span class="tag">ISP Customer App</span></div><h3>Skynet</h3><p>Customer-facing ISP features for account management and subscriber services, with a focus on clear mobile workflows and responsive Flutter UI.</p><div class="chips"><span>Flutter</span><span>Customer app</span><span>Account management</span></div></article>
-      <article class="project reveal"><img class="projectvisual" src="assets/zoobapay-showcase.webp" alt="ZoobaPay payment app dashboard and transaction management screens" loading="lazy" decoding="async" width="800" height="533"><div class="projecttop"><div class="projecticon">◈</div><span class="tag">Home-Services Payment App</span></div><h3>Zoobapay</h3><p>Payment workflows for home-service installations, including service fees, payment history, and reminders. The app brings key payment details into one customer-facing experience.</p><div class="chips"><span>Flutter</span><span>Payments</span><span>Transaction history</span></div></article>
-      <article class="project reveal"><img class="projectvisual" src="assets/hidaya-showcase.webp" alt="Hidaya Islamic lifestyle app interface showcase" loading="lazy" decoding="async" width="800" height="533"><div class="projecttop"><div class="projecticon">☾</div><span class="tag">Islamic Super App · Product Strategy, Brand & UI</span></div><h3>Hidaya</h3><p>Contributed to product strategy and brand/UI direction for an Islamic lifestyle app. Work included competitive research, privacy-first and offline-first planning, ethical monetization considerations, a UI kit, and a feature-first Flutter project structure. The product is in development.</p><div class="chips"><span>Product strategy</span><span>Brand identity</span><span>UI kit</span><span>Flutter in development</span></div></article>
-    </div>
-  </section>
-
-  <section id="services">
-    <div class="sectionhead reveal"><div><div class="kicker">Ways I can help</div><h2>Extra hands for your next release.</h2></div><p>Flexible support for teams that need reliable Flutter implementation without slowing down their roadmap.</p></div>
-    <div class="services">
-      <article class="service reveal"><div class="num">01 / BUILD</div><h3>Feature development</h3><p>Implement screens, flows, reusable widgets, and product features from an existing design or specification.</p></article>
-      <article class="service reveal"><div class="num">02 / CONNECT</div><h3>API & integrations</h3><p>Connect REST endpoints, map JSON responses, handle app states, and integrate supported third-party services.</p></article>
-      <article class="service reveal"><div class="num">03 / IMPROVE</div><h3>UI fixes & refinement</h3><p>Improve responsiveness, resolve UI issues, polish loading and error states, and maintain consistency.</p></article>
-    </div>
-  </section>
-
-  <section id="toolkit">
-    <div class="sectionhead reveal"><div><div class="kicker">Toolkit</div><h2>Built for practical delivery.</h2></div><p>Tools and implementation areas I use to build and refine Flutter applications.</p></div>
-    <div class="stack reveal"><span>Flutter</span><span>Dart</span><span>REST APIs</span><span>JSON</span><span>Responsive layouts</span><span>State management</span><span>Payment flows</span><span>Localization</span><span>Dark mode</span><span>Reusable widgets</span><span>Firebase</span></div>
-  </section>
-
-  <section id="process">
-    <div class="sectionhead reveal"><div><div class="kicker">Working together</div><h2>Clear steps. Fewer surprises.</h2></div><p>A straightforward collaboration process for agencies and direct clients.</p></div>
-    <div class="process">
-      <div class="step reveal"><b>STEP 01</b><h3>Align</h3><p>Confirm goals, scope, acceptance criteria, and existing project setup.</p></div>
-      <div class="step reveal"><b>STEP 02</b><h3>Implement</h3><p>Build in small, reviewable pieces that follow the project’s patterns.</p></div>
-      <div class="step reveal"><b>STEP 03</b><h3>Validate</h3><p>Check key flows, UI states, responsiveness, and edge cases.</p></div>
-      <div class="step reveal"><b>STEP 04</b><h3>Handover</h3><p>Share progress, note any blockers, and deliver clear handover details.</p></div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="cta reveal"><div><div class="kicker">Have a Flutter task?</div><h2>Let’s make progress<br>on your next release.</h2><p>I’m open to agency partnerships, subcontracting, and direct project work. Send a short brief and let’s see if I’m a good fit.</p></div><a class="btn primary" href="mailto:abidaliwork14@gmail.com?subject=Flutter%20Project%20Enquiry">Email me ↗</a></div>
-  </section>
-</main>
-<footer><div class="wrap footrow"><span>© <span id="year"></span> Abid Ali</span><span>Flutter development · Thoughtful interfaces · Reliable delivery</span><span class="social-links"><a href="https://www.linkedin.com/in/maknojiya-abidali-15a3bb377/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/maknojiyaali7" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="#top">Back to top ↑</a></span></div></footer>
-<script>
-const yearElement = document.getElementById('year');
-if (yearElement) yearElement.textContent = new Date().getFullYear();
-
-const menuButton = document.querySelector('.menu-toggle');
-const mobileMenu = document.getElementById('mobile-navigation');
-if (menuButton && mobileMenu) {
-  const closeMenu = (returnFocus = false) => {
-    mobileMenu.hidden = true;
-    menuButton.setAttribute('aria-expanded', 'false');
-    menuButton.setAttribute('aria-label', 'Open menu');
-    if (returnFocus) menuButton.focus();
-  };
-  menuButton.addEventListener('click', () => {
-    const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
-    mobileMenu.hidden = isOpen;
-    menuButton.setAttribute('aria-expanded', String(!isOpen));
-    menuButton.setAttribute('aria-label', isOpen ? 'Open menu' : 'Close menu');
-    if (!isOpen) mobileMenu.querySelector('a')?.focus();
-  });
-  mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeMenu()));
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !mobileMenu.hidden) closeMenu(true);
-  });
-}
-
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
-  }), { threshold: .12 });
-  document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
-} else {
-  document.querySelectorAll('.reveal').forEach(element => element.classList.add('visible'));
-}
-</script>
+  </main>
+  <footer><div class="container footer-row"><span>© <span id="year"></span> Maknojiya Abidali. Crafted with care.</span><span>Flutter Developer · Gujarat, India</span><div class="footer-links"><a href="https://github.com/maknojiyaali7" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/maknojiya-abidali-15a3bb377/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="#home">Back to top ↑</a></div></div></footer>
+  <script>
+    const year = document.getElementById('year');
+    if (year) year.textContent = new Date().getFullYear();
+    const topbar = document.getElementById('topbar');
+    const onScroll = () => topbar?.classList.toggle('scrolled', window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, {passive:true});
+    const menuButton = document.getElementById('menuButton');
+    const navigation = document.getElementById('navigation');
+    menuButton?.addEventListener('click', () => {
+      const open = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!open));
+      menuButton.textContent = open ? 'Menu +' : 'Close ×';
+      navigation?.classList.toggle('open', !open);
+    });
+    navigation?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navigation.classList.remove('open');
+      menuButton?.setAttribute('aria-expanded', 'false');
+      if (menuButton) menuButton.textContent = 'Menu +';
+    }));
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+      }), {threshold:.12});
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    } else document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+  </script>
 </body>
 </html>
