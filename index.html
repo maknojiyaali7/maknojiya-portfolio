@@ -339,6 +339,62 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--deep);outline-offse
 @media(max-width:420px){.hero-stage{height:260px;min-height:260px}.phone{width:128px}.hero-word{width:66%;font-size:30px}}
 @media(prefers-reduced-motion:reduce){.phone,.hero-word{transition:none}}
 
+
+/* Phase 1 — mobile navigation and responsive safety */
+.topbar{isolation:isolate}
+.nav{position:relative}
+.navlinks a{min-height:40px;display:flex;align-items:center}
+.menu{min-width:44px;min-height:44px;align-items:center;justify-content:center}
+@media(max-width:760px){
+ html{scroll-padding-top:88px}
+ main>section[id],article[id]{scroll-margin-top:88px}
+ .topbar{width:calc(100% - 24px);margin:8px auto -66px;top:7px}
+ .nav{gap:8px;min-height:56px;padding:6px 8px 6px 15px}
+ .brand{flex:0 0 auto}
+ .nav-cta{margin-left:auto;min-height:42px;white-space:nowrap}
+ .menu{display:inline-flex;flex:0 0 44px;padding:0;font-size:0}
+ .menu[aria-expanded="false"]::after{content:"☰";font-size:19px}
+ .menu[aria-expanded="true"]::after{content:"×";font-size:25px}
+ .navlinks{top:calc(100% + 9px);left:0;right:0;z-index:5;padding:10px 16px;gap:2px;border:1px solid rgba(0,0,0,.08);border-radius:18px;box-shadow:0 14px 32px rgba(35,12,24,.14)}
+ .navlinks a{min-height:44px;padding:10px 4px;border-bottom:1px solid rgba(0,0,0,.07)}
+ .navlinks a:last-child{border-bottom:0}
+ .navlinks a[aria-current="location"]{text-decoration:none;background:rgba(0,0,0,.045);border-radius:10px;padding-left:10px}
+ .hero{min-height:0;padding:104px 0 30px}
+ .hero-inner{width:calc(100% - 28px)}
+ .hero h1{max-width:18ch;margin-inline:auto}
+ .hero-sub{max-width:34ch;margin-inline:auto}
+ .hero-stage{width:100%;overflow:visible}
+ .hero-word{max-width:68%;overflow-wrap:anywhere;text-wrap:balance}
+ .hero-bottom{align-items:center}
+ .hero-bottom small{max-width:32%;line-height:1.5}
+ .project-index{overflow-x:auto;overscroll-behavior-x:contain;padding:3px 2px 10px;scrollbar-width:thin}
+ .project-index a{flex:0 0 auto}
+ .project-art{width:100%;min-width:0}
+ .project-art img{width:100%;object-fit:contain}
+ .contact-actions{justify-content:center}
+}
+@media(max-width:420px){
+ .topbar{width:calc(100% - 16px)}
+ .nav{padding-left:12px}
+ .brand{font-size:14px}
+ .nav-cta{padding:10px 11px;font-size:10px;gap:5px}
+ .hero{padding-top:96px}
+ .hero h1{font-size:clamp(29px,8.5vw,38px)}
+ .hero-sub{font-size:13px;line-height:1.65}
+ .hero-stage{height:250px;min-height:250px}
+ .hero-word{width:70%;font-size:clamp(27px,8vw,34px)}
+ .phone{width:clamp(68px,20vw,82px)}
+ .hero-bottom{display:grid;grid-template-columns:1fr auto;justify-items:center}
+ .hero-bottom small:first-child{grid-column:1/-1;max-width:none;text-align:center}
+ .hero-bottom .pill{grid-column:1/-1}
+ .hero-bottom small:last-child{display:none}
+ .role-picker{margin-top:12px}
+ .section-title{font-size:clamp(28px,8vw,36px)}
+ .project-index a{font-size:10px;min-height:40px}
+ .project-copy p,.role-copy p,.cap p,.about-copy,.step p,.faq-a,.contact p{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.navlinks,.navlinks a{scroll-behavior:auto;transition:none!important}}
+
 </style>
 </head>
 <body data-palette="pink">
@@ -346,7 +402,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--deep);outline-offse
 <header class="topbar"><nav class="nav" aria-label="Main navigation">
 <a class="brand" href="#home" aria-label="Maknojiya Abidali, back to top">MAKNOJIYA.</a>
 <div class="navlinks" id="navlinks"><a href="#work">Work</a><a href="#capabilities">What I build</a><a href="#about">About</a><a href="#process">Process</a><a href="#faq">FAQ</a></div>
-<a class="nav-cta" href="#contact">Let's talk ↗</a><button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="navlinks">Menu +</button>
+<a class="nav-cta" href="#contact">Let's talk ↗</a><button class="menu" id="menu" type="button" aria-expanded="false" aria-label="Open navigation menu" aria-controls="navlinks">Menu +</button>
 </nav></header>
 <a class="skip-link" href="#home">Skip to content</a>
 <main id="home">
@@ -510,12 +566,15 @@ document.querySelectorAll('.faq-q').forEach(q=>q.addEventListener('click',()=>{
  });
  if(open){item.classList.add('open');q.setAttribute('aria-expanded','true');q.lastElementChild.textContent='−'}
 }));
-const menu=document.getElementById('menu'),nav=document.getElementById('navlinks');menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'Close ×':'Menu +';nav.classList.toggle('open',open)});function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='Menu +'}
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
-menu.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){closeMenu();menu.focus()}});
-document.addEventListener('click',e=>{if(!e.target.closest('.nav'))closeMenu()});
-const navTargets=[...document.querySelectorAll('main > section[id]')];
+const menu=document.getElementById('menu'),nav=document.getElementById('navlinks');
+ function setMenu(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');menu.textContent=open?'Close ×':'Menu +'}
+ menu.addEventListener('click',()=>setMenu(menu.getAttribute('aria-expanded')!=='true'));
+ function closeMenu(){setMenu(false)}
+ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){closeMenu();menu.focus()}});
+ document.addEventListener('click',e=>{if(!e.target.closest('.nav'))closeMenu()});
+ window.addEventListener('resize',()=>{if(window.innerWidth>760)closeMenu()},{passive:true});
+ const navTargets=[...document.querySelectorAll('main > section[id]')];
 const navLinks=[...document.querySelectorAll('.navlinks a')];
 if('IntersectionObserver'in window){
  const navObserver=new IntersectionObserver(entries=>{
