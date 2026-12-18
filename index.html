@@ -303,6 +303,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--deep);outline-offse
 @media(max-width:600px){.contact{padding:46px 0 38px}.contact h2{font-size:clamp(40px,11vw,54px);margin:8px auto 18px}.footer{padding:22px 0 18px}.footer-links{gap:12px 17px}}
 @media(prefers-reduced-motion:reduce){.contact-email,.footer-links a{transition:none}}
 
+
+/* Custom capability vector illustrations */
+.cap-visual{width:100%;max-width:440px;aspect-ratio:3/2;margin:18px 0 22px;overflow:hidden;border-radius:22px;background:var(--soft);display:grid;place-items:center}
+.cap-visual img{display:block;width:100%;height:100%;object-fit:contain}
+.cap h3{margin-top:0}
+@media(max-width:760px){.cap-visual{margin:15px 0 18px;border-radius:16px}}
+
 </style>
 </head>
 <body data-palette="pink">
@@ -351,10 +358,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--deep);outline-offse
 <section class="capabilities" id="capabilities" data-palette="mint"><div class="wrap">
 <div class="section-heading reveal"><div><span class="kicker">WHAT I BUILD</span><h2 class="section-title">Too much for one screen?<br>Let's break it down.</h2></div><p>Good mobile products are more than interfaces. I work across the features and foundations that make the whole experience feel complete.</p></div>
 <div class="cap-grid">
-<article class="cap reveal"><span class="cap-num">01 — MOBILE</span><h3>Flutter development.</h3><p>Responsive layouts, reusable widgets, app navigation, state management and polished user interfaces.</p><div class="cap-tags">FLUTTER · DART · PROVIDER · RESPONSIVE UI</div></article>
-<article class="cap reveal"><span class="cap-num">02 — CONNECTIVITY</span><h3>APIs & backend integration.</h3><p>Authentication, CRUD workflows, JSON models, API states, error handling and connected product flows.</p><div class="cap-tags">REST APIS · JSON · FIREBASE</div></article>
-<article class="cap reveal"><span class="cap-num">03 — PRODUCT FEATURES</span><h3>Payments & complex flows.</h3><p>Payment gateway integration, booking journeys, multi-currency support and transaction experiences.</p><div class="cap-tags">PAYMENTS · BOOKINGS · TRANSACTIONS</div></article>
-<article class="cap reveal"><span class="cap-num">04 — QUALITY</span><h3>Polish & delivery.</h3><p>Localization, dark mode, loading and empty states, debugging, testing and app release preparation.</p><div class="cap-tags">LOCALIZATION · DEBUGGING · RELEASE</div></article>
+<article class="cap reveal"><span class="cap-num">01 — MOBILE</span><div class="cap-visual"><img src="assets/capability-mobile.svg" alt="Illustration of layered mobile app screens" loading="lazy" width="480" height="320"></div><h3>Flutter development.</h3><p>Responsive layouts, reusable widgets, app navigation, state management and polished user interfaces.</p><div class="cap-tags">FLUTTER · DART · PROVIDER · RESPONSIVE UI</div></article>
+<article class="cap reveal"><span class="cap-num">02 — CONNECTIVITY</span><div class="cap-visual"><img src="assets/capability-api.svg" alt="Illustration showing a mobile app connected to APIs and a database" loading="lazy" width="480" height="320"></div><h3>APIs & backend integration.</h3><p>Authentication, CRUD workflows, JSON models, API states, error handling and connected product flows.</p><div class="cap-tags">REST APIS · JSON · FIREBASE</div></article>
+<article class="cap reveal"><span class="cap-num">03 — PRODUCT FEATURES</span><div class="cap-visual"><img src="assets/capability-payments.svg" alt="Illustration of a payment checkout and booking confirmation" loading="lazy" width="480" height="320"></div><h3>Payments & complex flows.</h3><p>Payment gateway integration, booking journeys, multi-currency support and transaction experiences.</p><div class="cap-tags">PAYMENTS · BOOKINGS · TRANSACTIONS</div></article>
+<article class="cap reveal"><span class="cap-num">04 — QUALITY</span><div class="cap-visual"><img src="assets/capability-quality.svg" alt="Illustration of a quality checklist and release readiness" loading="lazy" width="480" height="320"></div><h3>Polish & delivery.</h3><p>Localization, dark mode, loading and empty states, debugging, testing and app release preparation.</p><div class="cap-tags">LOCALIZATION · DEBUGGING · RELEASE</div></article>
 </div></div></section>
 <section class="about" id="about" data-palette="lavender"><div class="wrap about-grid reveal"><div><span class="kicker">A LITTLE ABOUT ME</span><h2>Curious by nature.<br>Practical by design.</h2></div><div><p class="about-copy">I'm a Flutter Developer who enjoys turning ideas into practical mobile applications. I care about the small decisions behind a good experience: a layout that adapts, an integration that behaves reliably, and an interface that feels clear without needing an explanation. I like learning by building, solving real development problems and working with people who care about what they're putting into the world.</p><div class="about-facts"><span>Based in Gujarat, India</span><span>Flutter & Dart</span><span>Provider</span><span>REST APIs</span><span>Firebase</span><span>Payment integrations</span><span>Open to opportunities</span></div></div></div></section>
 <section class="process" id="process" data-palette="pink"><div class="wrap"><div class="section-heading reveal"><div><span class="kicker">HOW I WORK</span><h2 class="section-title">You stay in the loop.</h2></div><p>A straightforward process keeps collaboration transparent and helps turn requirements into reliable results.</p></div><div class="steps">
