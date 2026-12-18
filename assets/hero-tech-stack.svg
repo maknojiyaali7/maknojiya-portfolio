@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" role="img" aria-labelledby="title desc">
+<title id="title">Flutter, Firebase and REST API development illustration</title>
+<desc id="desc">A central mobile app connected to Flutter, Firebase and REST API technology cards through flowing lines.</desc>
+<defs>
+ <linearGradient id="flutter" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#55C5F8"/><stop offset="1" stop-color="#1769AA"/></linearGradient>
+ <linearGradient id="fire" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFCA55"/><stop offset="1" stop-color="#F45D35"/></linearGradient>
+ <linearGradient id="api" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#B7E9D3"/><stop offset="1" stop-color="#48A98B"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#54102F" flood-opacity=".13"/></filter>
+</defs>
+<path d="M160 190 C270 190 290 190 365 190 S430 190 480 190 S620 190 700 190 S790 190 820 190" fill="none" stroke="#6B1740" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 11" opacity=".55"/>
+<path d="M220 115 C300 115 335 142 400 172 M740 112 C670 112 625 145 560 172 M480 270 C480 300 480 315 480 330" fill="none" stroke="#6B1740" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 9" opacity=".42"/>
+<g filter="url(#shadow)">
+ <rect x="50" y="62" width="230" height="112" rx="25" fill="#FFF9EF"/>
+ <rect x="680" y="62" width="230" height="112" rx="25" fill="#FFF9EF"/>
+ <rect x="365" y="265" width="230" height="100" rx="25" fill="#FFF9EF"/>
+ <rect x="395" y="54" width="170" height="248" rx="31" fill="#241B23"/>
+ <rect x="405" y="66" width="150" height="224" rx="23" fill="#FFF9EF"/>
+</g>
+<!-- Flutter mark -->
+<g transform="translate(78 88)">
+ <path d="M0 28 27 1h35L18 46 0 28Zm28 18 18-18h35L63 46 46 64 28 46Zm18 18 18-18 17 17-18 18-17-17Z" fill="url(#flutter)"/>
+ <path d="m46 64 17-18 17 17-18 18Z" fill="#1769AA" opacity=".85"/>
+</g>
+<text x="170" y="111" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#321326">Flutter</text>
+<text x="170" y="137" font-family="Arial,sans-serif" font-size="13" fill="#725466">Beautiful mobile UI</text>
+<!-- Firebase flame -->
+<g transform="translate(708 82)">
+ <path d="M22 2c-4 17-10 27-16 39-6 13 2 27 17 29 18 2 32-10 29-26-2-11-11-25-17-42-2-5-6-5-8 0Z" fill="url(#fire)"/>
+ <path d="M24 29c-1 10-9 16-8 25 1 7 7 11 14 9 9-3 11-12 6-20-3-5-8-10-12-14Z" fill="#FFE6A8"/>
+</g>
+<text x="782" y="111" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#321326">Firebase</text>
+<text x="782" y="137" font-family="Arial,sans-serif" font-size="13" fill="#725466">Data &amp; services</text>
+<!-- REST API nodes -->
+<g transform="translate(395 294)" fill="none" stroke="#287B68" stroke-width="4" stroke-linecap="round">
+ <circle cx="22" cy="20" r="10"/><circle cx="65" cy="20" r="10"/><circle cx="108" cy="20" r="10"/>
+ <path d="M32 20h23M75 20h23"/>
+</g>
+<text x="540" y="310" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#321326">REST APIs</text>
+<text x="540" y="333" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#725466">Connected data flows</text>
+<!-- App screen -->
+<rect x="421" y="88" width="118" height="42" rx="12" fill="#F6D9E4"/>
+<circle cx="438" cy="109" r="7" fill="#E88EAE"/>
+<rect x="452" y="103" width="69" height="6" rx="3" fill="#6B1740" opacity=".75"/>
+<rect x="452" y="114" width="48" height="4" rx="2" fill="#6B1740" opacity=".3"/>
+<rect x="421" y="143" width="118" height="65" rx="13" fill="#F1E7FA"/>
+<path d="M434 187 455 170l18 9 22-24 29 15" fill="none" stroke="#8A63C7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="421" y="220" width="53" height="48" rx="11" fill="#DDF2E8"/>
+<rect x="486" y="220" width="53" height="48" rx="11" fill="#FCE8C8"/>
+<circle cx="447" cy="244" r="9" fill="#55A98D"/><path d="M439 244h16" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+<path d="M502 244h21" stroke="#E89A43" stroke-width="5" stroke-linecap="round"/>
+<circle cx="480" cy="190" r="5" fill="#6B1740"/>
+<g fill="#6B1740"><circle cx="320" cy="190" r="5"/><circle cx="640" cy="190" r="5"/><circle cx="480" cy="244" r="5"/></g>
+<text x="480" y="25" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="3" fill="#6B1740">THE TECHNOLOGY BEHIND THE EXPERIENCE</text>
+</svg>
