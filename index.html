@@ -339,14 +339,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--deep);outline-offse
 @media(max-width:420px){.hero-stage{height:260px;min-height:260px}.phone{width:128px}.hero-word{width:66%;font-size:30px}}
 @media(prefers-reduced-motion:reduce){.phone,.hero-word{transition:none}}
 
-/* Hero tech-stack illustration */
-.hero-stage{height:clamp(260px,32vw,390px);max-width:960px;margin:16px auto 8px;display:flex;align-items:center;justify-content:center;position:relative}
-.hero-tech-illustration{display:block;width:min(100%,900px);height:auto;max-height:100%;object-fit:contain;filter:drop-shadow(0 18px 24px #54102f12);animation:hero-tech-float 6s ease-in-out infinite}
-.hero-word.sr-only,#heroCount.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
-.role-picker{display:none}
-@keyframes hero-tech-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-@media(max-width:760px){.hero-stage{height:auto;min-height:220px;margin:20px auto 14px;padding:0 4px}.hero-tech-illustration{width:100%;max-height:none}.hero-bottom{gap:12px;flex-wrap:wrap}.hero-bottom small{font-size:8px}}
-@media(prefers-reduced-motion:reduce){.hero-tech-illustration{animation:none}}
 </style>
 </head>
 <body data-palette="pink">
@@ -364,10 +356,12 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--deep);outline-offse
 <h1>What do you want to build?</h1>
 <p class="hero-sub">I turn ideas into thoughtful digital experiences.<br>From the first screen to the final release.</p>
 <div class="hero-stage">
-<img class="hero-tech-illustration" src="assets/hero-tech-stack.svg" alt="Flutter, Firebase and REST APIs connected to build a mobile app" width="960" height="390" fetchpriority="high">
-<span class="hero-word sr-only" id="heroWord" aria-live="off">Flutter Developer</span><span class="sr-only" id="heroCount">01 / 03</span>
+<div class="phone phone-a"><img src="assets/easybalance-showcase.webp" alt="EasyBalance mobile app screens" loading="eager"></div>
+<div class="phone phone-b"><img src="assets/nntravel-showcase.webp" alt="NNTravel mobile app screens" loading="eager"></div>
+<span class="hero-word" id="heroWord" aria-live="off">Flutter Developer</span>
+<span class="spark spark-a" aria-hidden="true">✳</span><span class="spark spark-b" aria-hidden="true">✦</span>
 </div>
-<div class="hero-bottom"><small>FLUTTER · FIREBASE · REST APIS</small><a class="pill" href="#work">Explore my work <span>↗</span></a><small>BUILT FOR MOBILE</small></div>
+<div class="hero-bottom"><small>DESIGN MINDED. DETAIL DRIVEN. BUILT WITH FLUTTER.</small><a class="pill" href="#work">Explore my work <span>↗</span></a><small id="heroCount">01 / 03</small></div>
 <div class="role-picker" aria-label="Explore roles"><button class="role-dot active" data-role="0" aria-label="Flutter Developer" aria-pressed="true"></button><button class="role-dot" data-role="1" aria-label="Mobile App Developer" aria-pressed="false"></button><button class="role-dot" data-role="2" aria-label="Problem Solver" aria-pressed="false"></button></div>
 </div></section>
 <section class="intro reveal" data-palette="pink"><div class="wrap"><h2>One developer. Multiple possibilities.</h2><p>From a simple idea to a complete mobile product, I bring the pieces together to make apps useful, reliable and ready for people.</p></div></section>
