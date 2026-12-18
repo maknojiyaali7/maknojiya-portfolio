@@ -286,6 +286,23 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--deep);outline-offse
 @media(max-width:380px){.contact-actions{max-width:320px;margin-inline:auto}.contact-actions .button{flex:1 1 135px}.contact-link,.copy-email{flex:1 1 110px;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.contact-link,.footer-links a,.footer-brand,.copy-email{transition:none}}
 
+
+/* Minimal contact and footer composition */
+.contact{padding:clamp(52px,7vw,76px) 0 clamp(42px,5vw,58px);text-align:center}
+.contact>.wrap{max-width:760px}
+.contact h2{max-width:none;margin:10px auto 22px;font-size:clamp(44px,6vw,68px);line-height:.98;letter-spacing:-.045em}
+.contact-email{display:inline-flex;align-items:center;gap:9px;font-size:clamp(16px,2vw,20px);font-weight:800;text-decoration:underline;text-underline-offset:6px;overflow-wrap:anywhere;transition:opacity .2s}
+.contact-email:hover{opacity:.68}
+.footer{padding:24px 0 20px;text-align:center;border-top:1px solid color-mix(in srgb,var(--ink) 13%,transparent)}
+.footer-brand{font-size:17px}
+.footer-links{display:flex;justify-content:center;align-items:center;gap:clamp(14px,2vw,22px);margin:12px 0;font-size:11px;flex-wrap:wrap}
+.footer-links a{transition:opacity .2s}
+.footer-links a:hover{opacity:.65}
+.footer small{font-size:10px;line-height:1.4}
+.contact-email:focus-visible,.footer a:focus-visible{outline:3px solid var(--deep);outline-offset:4px}
+@media(max-width:600px){.contact{padding:46px 0 38px}.contact h2{font-size:clamp(40px,11vw,54px);margin:8px auto 18px}.footer{padding:22px 0 18px}.footer-links{gap:12px 17px}}
+@media(prefers-reduced-motion:reduce){.contact-email,.footer-links a{transition:none}}
+
 </style>
 </head>
 <body data-palette="pink">
@@ -354,9 +371,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--deep);outline-offse
 <div class="faq-item"><button class="faq-q" id="faq-q-5" aria-controls="faq-a-5" aria-expanded="false"><span>How can I get in touch?</span><span>+</span></button><div class="faq-a" id="faq-a-5" role="region" aria-labelledby="faq-q-5">Send an email or connect through LinkedIn. Include a little context about your app or project so I can understand what you need.</div></div>
 <div class="faq-item"><button class="faq-q" id="faq-q-6" aria-controls="faq-a-6" aria-expanded="false"><span>Are you available for freelance or remote collaboration?</span><span>+</span></button><div class="faq-a" id="faq-a-6" role="region" aria-labelledby="faq-q-6">I am open to discussing suitable Flutter projects and remote collaboration. Share your scope, timeline and expectations by email so we can see whether it is a good fit.</div></div>
 </div></div></section>
-<section class="contact" id="contact" data-palette="mint"><div class="wrap reveal"><span class="kicker">HAVE A PROJECT IN MIND?</span><h2>Let’s build something<br>useful together.</h2><p>Need a new Flutter app, a feature built, or help improving an existing product? Tell me what you’re working on.</p><div class="contact-actions"><a class="button" href="mailto:abidaly.dev@gmail.com?subject=Flutter%20Project%20Enquiry">Start a project ↗</a><a class="button light" href="assets/Maknojiya_Abidali_CV.pdf" download>Download CV ↓</a><a class="contact-link" href="https://www.linkedin.com/in/maknojiya-abidali-15a3bb377/" target="_blank" rel="noopener noreferrer">LinkedIn profile ↗</a><button class="copy-email" id="copyEmail" type="button" aria-label="Copy email address" aria-live="polite">Copy email</button></div><a class="email" href="mailto:abidaly.dev@gmail.com">abidaly.dev@gmail.com</a></div></section>
+<section class="contact" id="contact" data-palette="mint"><div class="wrap reveal"><span class="kicker">HAVE A PROJECT IN MIND?</span><h2>Let’s talk.</h2><a class="contact-email" href="mailto:abidaly.dev@gmail.com?subject=Flutter%20Project%20Enquiry">abidaly.dev@gmail.com <span aria-hidden="true">↗</span></a></div></section>
 </main>
-<footer class="footer"><div class="wrap"><a class="footer-brand" href="#home">MAKNOJIYA.</a><div class="footer-links"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a href="https://github.com/maknojiyaali7" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/maknojiya-abidali-15a3bb377/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div><small>© <span id="year"></span> Maknojiya Abidali. All rights reserved.</small></div></footer>
+<footer class="footer"><div class="wrap"><a class="footer-brand" href="#home">MAKNOJIYA.</a><div class="footer-links"><a href="#work">Work</a><a href="#about">About</a><a href="assets/Maknojiya_Abidali_CV.pdf" target="_blank" rel="noopener noreferrer">CV ↗</a><a href="https://github.com/maknojiyaali7" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/maknojiya-abidali-15a3bb377/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div><small>© <span id="year"></span> Maknojiya Abidali</small></div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script>
