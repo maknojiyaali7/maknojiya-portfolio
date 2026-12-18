@@ -395,6 +395,23 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--deep);outline-offse
 }
 @media(prefers-reduced-motion:reduce){.navlinks,.navlinks a{scroll-behavior:auto;transition:none!important}}
 
+
+/* Phase 2 — project navigation states */
+.project{scroll-margin-top:124px}
+.project-index a{transition:background .2s,color .2s,border-color .2s,transform .2s}
+.project-index a[aria-current="location"]{background:var(--deep);border-color:var(--deep);color:#fff}
+.project-index a:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.case-notes summary{min-height:42px}
+.case-notes summary:hover{opacity:.72}
+.case-notes>div{max-width:58ch}
+@media(max-width:760px){
+ .project{scroll-margin-top:94px}
+ .project-index{scroll-snap-type:x proximity}
+ .project-index a{scroll-snap-align:start}
+ .project-index a[aria-current="location"]{box-shadow:0 3px 0 color-mix(in srgb,var(--deep) 25%,transparent)}
+}
+@media(prefers-reduced-motion:reduce){.project-index a{transition:none}}
+
 </style>
 </head>
 <body data-palette="pink">
@@ -574,6 +591,27 @@ const menu=document.getElementById('menu'),nav=document.getElementById('navlinks
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){closeMenu();menu.focus()}});
  document.addEventListener('click',e=>{if(!e.target.closest('.nav'))closeMenu()});
  window.addEventListener('resize',()=>{if(window.innerWidth>760)closeMenu()},{passive:true});
+ /* Keep the selected-work jump links in sync with the project currently in view. */
+ const projectArticles=[...document.querySelectorAll('.project-list .project[id]')];
+ const projectLinks=[...document.querySelectorAll('.project-index a[href^="#project-"]')];
+ function setActiveProject(id){
+  projectLinks.forEach(link=>{
+   if(link.getAttribute('href')==='#'+id)link.setAttribute('aria-current','location');
+   else link.removeAttribute('aria-current');
+  });
+ }
+ if(projectArticles.length&&projectLinks.length&&'IntersectionObserver'in window){
+  const projectObserver=new IntersectionObserver(entries=>{
+   const visible=entries.filter(entry=>entry.isIntersecting);
+   if(!visible.length)return;
+   visible.sort((a,b)=>Math.abs(a.boundingClientRect.top-window.innerHeight*.42)-Math.abs(b.boundingClientRect.top-window.innerHeight*.42));
+   setActiveProject(visible[0].target.id);
+  },{rootMargin:'-18% 0px -58% 0px',threshold:[0,.1,.25]});
+  projectArticles.forEach(article=>projectObserver.observe(article));
+  const initialProject=projectArticles.find(article=>article.getBoundingClientRect().top>=0);
+  if(initialProject)setActiveProject(initialProject.id);
+  projectLinks.forEach(link=>link.addEventListener('click',()=>setActiveProject(link.hash.slice(1))));
+ }
  const navTargets=[...document.querySelectorAll('main > section[id]')];
 const navLinks=[...document.querySelectorAll('.navlinks a')];
 if('IntersectionObserver'in window){
