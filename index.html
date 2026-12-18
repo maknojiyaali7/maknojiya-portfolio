@@ -442,6 +442,38 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--deep);outline-offse
 .contact-email{min-height:44px}
 @media(max-width:600px){.contact-actions{gap:10px}.contact-email{font-size:clamp(15px,4vw,18px)}}
 @media(prefers-reduced-motion:reduce){.faq-a,.copy-email{transition:none!important}}
+
+/* Compact six-project horizontal slider */
+.project-slider-controls{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:-18px 0 20px}
+.slider-hint{font-size:11px;margin:0;opacity:.75}
+.slider-actions{display:flex;align-items:center;gap:12px}
+.slider-arrow{width:42px;height:42px;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;font:inherit;font-size:20px;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.slider-arrow:hover{background:var(--deep);color:#fff;transform:translateY(-2px)}
+.slider-arrow:focus-visible,.project-pagination button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.slider-position{font-size:10px;font-weight:800;letter-spacing:.1em;min-width:48px;text-align:center;font-variant-numeric:tabular-nums}
+.project-list[data-project-slider]{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3);grid-template-columns:none;gap:20px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:4px 2px 16px}
+.project-list[data-project-slider]::-webkit-scrollbar{display:none}
+.project-list[data-project-slider] .project{display:flex;flex-direction:column;align-items:stretch;gap:0;min-width:0;scroll-snap-align:start;background:rgba(255,255,255,.28);border:1px solid rgba(0,0,0,.13);border-radius:20px;overflow:hidden}
+.project-list[data-project-slider] .project:nth-child(even) .project-art{order:0}
+.project-list[data-project-slider] .project-art{width:100%;min-height:0;aspect-ratio:16/10;padding:12px;border-radius:0;background:var(--soft)}
+.project-list[data-project-slider] .project-art img{width:100%;height:100%;max-height:220px;object-fit:contain}
+.project-list[data-project-slider] .project-copy{max-width:none;width:100%;padding:18px}
+.project-list[data-project-slider] .project-meta{font-size:8px;gap:8px}
+.project-list[data-project-slider] .project-copy h3{font-size:clamp(23px,2.2vw,30px);margin:13px 0 8px}
+.project-list[data-project-slider] .project-copy>p{font-size:11px;line-height:1.65}
+.project-list[data-project-slider] .tags{gap:5px;margin-top:12px}
+.project-list[data-project-slider] .tags span{font-size:9px;padding:4px 8px}
+.project-list[data-project-slider] .project-action{font-size:10px;margin-top:14px}
+.project-list[data-project-slider] .case-notes{margin-top:10px}
+.project-list[data-project-slider] .case-notes summary{font-size:11px}
+.project-list[data-project-slider] .case-notes>div p{font-size:10px;line-height:1.6}
+.project-pagination{display:flex;justify-content:center;gap:8px;margin:12px 0 0}
+.project-pagination button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:currentColor;opacity:.25;cursor:pointer;transition:width .2s,opacity .2s}
+.project-pagination button[aria-current="true"]{width:24px;opacity:1}
+@media(max-width:900px){.project-list[data-project-slider]{grid-auto-columns:calc((100% - 20px)/2)}}
+@media(max-width:600px){.project-slider-controls{margin-top:-12px}.slider-hint{max-width:190px;line-height:1.5}.slider-arrow{width:38px;height:38px}.project-list[data-project-slider]{grid-auto-columns:86%;gap:12px}.project-list[data-project-slider] .project-copy{padding:16px}.project-list[data-project-slider] .project-art{aspect-ratio:16/9}}
+@media(prefers-reduced-motion:reduce){.project-list[data-project-slider]{scroll-behavior:auto}.slider-arrow,.project-pagination button{transition:none}}
+
 </style>
 </head>
 <body data-palette="pink">
@@ -469,12 +501,16 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--deep);outline-offse
 </div></section>
 <section class="projects" id="work" data-palette="yellow"><div class="wrap">
 <div class="section-heading reveal"><div><span class="kicker">SELECTED WORK</span><h2 class="section-title">A few things I've built.</h2></div><p>Mobile products across finance, travel, payments and everyday services. Different challenges, one focus: useful experiences.</p></div>
-<nav class="project-index reveal" aria-label="Jump to a selected project"><a href="#project-easybalance">01 EasyBalance</a><a href="#project-nntravel">02 NNTravel</a><a href="#project-zoobapay">03 ZoobaPay</a></nav>
-<div class="project-list">
-<article class="project reveal" id="project-easybalance" aria-labelledby="title-easybalance"><div class="project-art"><img src="assets/easybalance-showcase.webp" alt="EasyBalance bookkeeping app" loading="lazy"></div><div class="project-copy"><div class="project-meta"><span>POS & BOOKKEEPING</span><span>01 / 03</span></div><h3 id="title-easybalance">EasyBalance.</h3><p>A merchant bookkeeping experience for tracking transactions, calculating profit and reviewing business reports. Flutter features, Firebase-backed data and reconciliation logic.</p><div class="tags"><span>Flutter</span><span>Firebase</span><span>Bookkeeping</span></div><a class="project-action" href="mailto:abidaly.dev@gmail.com?subject=Enquiry%20about%20EasyBalance">Discuss a similar project <span aria-hidden="true">↗</span></a><details class="case-notes"><summary>Project details</summary><div><p><strong>Focus</strong> Merchant bookkeeping and transaction visibility</p><p><strong>Implementation</strong> Flutter app features, Firebase-backed data and reconciliation logic support transaction tracking, profit calculations and business reporting.</p><p><strong>Scope</strong> The showcased scope focuses on clearer day-to-day bookkeeping workflows. No performance or business metrics are claimed.</p></div></details></div></article>
-<article class="project reveal" id="project-nntravel" aria-labelledby="title-nntravel"><div class="project-art"><img src="assets/nntravel-showcase.webp" alt="NNTravel booking app" loading="lazy"></div><div class="project-copy"><div class="project-meta"><span>TRAVEL BOOKING</span><span>02 / 03</span></div><h3 id="title-nntravel">NNTravel.</h3><p>Travel booking flows for hotel discovery, filtering, live availability, booking history and multi-currency support, built around responsive Flutter screens and API-connected data.</p><div class="tags"><span>Flutter</span><span>REST APIs</span><span>Booking</span></div><a class="project-action" href="mailto:abidaly.dev@gmail.com?subject=Enquiry%20about%20NNTravel">Discuss a similar project <span aria-hidden="true">↗</span></a><details class="case-notes"><summary>Project details</summary><div><p><strong>Focus</strong> Hotel discovery and booking journeys</p><p><strong>Implementation</strong> Responsive Flutter screens connect hotel search, filtering, live availability, booking history and multi-currency presentation to API-driven data.</p><p><strong>Scope</strong> The showcased scope covers the customer journey from discovery through booking management.</p></div></details></div></article>
-<article class="project reveal" id="project-zoobapay" aria-labelledby="title-zoobapay"><div class="project-art"><img src="assets/zoobapay-showcase.webp" alt="ZoobaPay payment app" loading="lazy"></div><div class="project-copy"><div class="project-meta"><span>PAYMENTS</span><span>03 / 03</span></div><h3 id="title-zoobapay">ZoobaPay.</h3><p>Payment workflows for home-service installations, including service fees, payment history and reminders in a customer-facing mobile experience.</p><div class="tags"><span>Flutter</span><span>Payments</span><span>Transactions</span></div><a class="project-action" href="mailto:abidaly.dev@gmail.com?subject=Enquiry%20about%20ZoobaPay">Discuss a similar project <span aria-hidden="true">↗</span></a><details class="case-notes"><summary>Project details</summary><div><p><strong>Focus</strong> Customer payment and service-fee workflows</p><p><strong>Implementation</strong> Flutter payment experiences include service fees, payment history and reminders for home-service installations.</p><p><strong>Scope</strong> The showcased scope makes payment-related information and follow-up easier to access.</p></div></details></div></article>
-</div></div></section>
+<div class="project-slider-controls reveal"><p class="slider-hint">Swipe or use the arrows to explore all six projects.</p><div class="slider-actions"><button class="slider-arrow" type="button" data-project-prev aria-label="Previous projects">←</button><span class="slider-position" aria-live="polite">01 / 06</span><button class="slider-arrow" type="button" data-project-next aria-label="Next projects">→</button></div></div>
+<div class="project-list" data-project-slider>
+<article class="project reveal" id="project-easybalance" aria-labelledby="title-easybalance"><div class="project-art"><img src="assets/easybalance-showcase.webp" alt="EasyBalance bookkeeping app" loading="lazy"></div><div class="project-copy"><div class="project-meta"><span>POS & BOOKKEEPING</span><span>01 / 06</span></div><h3 id="title-easybalance">EasyBalance.</h3><p>A merchant bookkeeping experience for tracking transactions, calculating profit and reviewing business reports. Flutter features, Firebase-backed data and reconciliation logic.</p><div class="tags"><span>Flutter</span><span>Firebase</span><span>Bookkeeping</span></div><a class="project-action" href="mailto:abidaly.dev@gmail.com?subject=Enquiry%20about%20EasyBalance">Discuss a similar project <span aria-hidden="true">↗</span></a><details class="case-notes"><summary>Project details</summary><div><p><strong>Focus</strong> Merchant bookkeeping and transaction visibility</p><p><strong>Implementation</strong> Flutter app features, Firebase-backed data and reconciliation logic support transaction tracking, profit calculations and business reporting.</p><p><strong>Scope</strong> The showcased scope focuses on clearer day-to-day bookkeeping workflows. No performance or business metrics are claimed.</p></div></details></div></article>
+<article class="project reveal" id="project-nntravel" aria-labelledby="title-nntravel"><div class="project-art"><img src="assets/nntravel-showcase.webp" alt="NNTravel booking app" loading="lazy"></div><div class="project-copy"><div class="project-meta"><span>TRAVEL BOOKING</span><span>02 / 06</span></div><h3 id="title-nntravel">NNTravel.</h3><p>Travel booking flows for hotel discovery, filtering, live availability, booking history and multi-currency support, built around responsive Flutter screens and API-connected data.</p><div class="tags"><span>Flutter</span><span>REST APIs</span><span>Booking</span></div><a class="project-action" href="mailto:abidaly.dev@gmail.com?subject=Enquiry%20about%20NNTravel">Discuss a similar project <span aria-hidden="true">↗</span></a><details class="case-notes"><summary>Project details</summary><div><p><strong>Focus</strong> Hotel discovery and booking journeys</p><p><strong>Implementation</strong> Responsive Flutter screens connect hotel search, filtering, live availability, booking history and multi-currency presentation to API-driven data.</p><p><strong>Scope</strong> The showcased scope covers the customer journey from discovery through booking management.</p></div></details></div></article>
+<article class="project reveal" id="project-scanmyflight" aria-labelledby="title-scanmyflight"><div class="project-art"><img src="assets/scanmyflight-showcase.webp" alt="ScanMyFlight flight search app" loading="lazy"></div><div class="project-copy"><div class="project-meta"><span>FLIGHT & HOTEL SEARCH</span><span>03 / 06</span></div><h3 id="title-scanmyflight">ScanMyFlight.</h3><p>Flight and hotel search experiences spanning price comparison, booking and itinerary management, with data-driven screens across the booking journey.</p><div class="tags"><span>Flutter</span><span>Search</span><span>Itineraries</span></div><a class="project-action" href="mailto:abidaly.dev@gmail.com?subject=Enquiry%20about%20ScanMyFlight">Discuss a similar project <span aria-hidden="true">↗</span></a><details class="case-notes"><summary>Project details</summary><div><p><strong>Focus</strong> Flight and hotel search experience</p><p><strong>Implementation</strong> Data-driven Flutter screens support price comparison, booking steps and itinerary management across the travel journey.</p><p><strong>Scope</strong> The showcased scope brings search and itinerary tasks into a connected mobile flow.</p></div></details></div></article>
+<article class="project reveal" id="project-skynet" aria-labelledby="title-skynet"><div class="project-art"><img src="assets/skynet-showcase.webp" alt="Skynet customer app" loading="lazy"></div><div class="project-copy"><div class="project-meta"><span>ISP CUSTOMER APP</span><span>04 / 06</span></div><h3 id="title-skynet">Skynet.</h3><p>Customer-facing ISP features for account management and subscriber services, with clear mobile workflows and responsive Flutter UI.</p><div class="tags"><span>Flutter</span><span>Customer app</span><span>Account</span></div><a class="project-action" href="mailto:abidaly.dev@gmail.com?subject=Enquiry%20about%20Skynet">Discuss a similar project <span aria-hidden="true">↗</span></a><details class="case-notes"><summary>Project details</summary><div><p><strong>Focus</strong> ISP customer account workflows</p><p><strong>Implementation</strong> Flutter UI focuses on customer-facing account management and subscriber services with clear, responsive mobile screens.</p><p><strong>Scope</strong> The showcased scope is centered on making common subscriber tasks accessible in the app.</p></div></details></div></article>
+<article class="project reveal" id="project-zoobapay" aria-labelledby="title-zoobapay"><div class="project-art"><img src="assets/zoobapay-showcase.webp" alt="ZoobaPay payment app" loading="lazy"></div><div class="project-copy"><div class="project-meta"><span>PAYMENTS</span><span>05 / 06</span></div><h3 id="title-zoobapay">ZoobaPay.</h3><p>Payment workflows for home-service installations, including service fees, payment history and reminders in a customer-facing mobile experience.</p><div class="tags"><span>Flutter</span><span>Payments</span><span>Transactions</span></div><a class="project-action" href="mailto:abidaly.dev@gmail.com?subject=Enquiry%20about%20ZoobaPay">Discuss a similar project <span aria-hidden="true">↗</span></a><details class="case-notes"><summary>Project details</summary><div><p><strong>Focus</strong> Customer payment and service-fee workflows</p><p><strong>Implementation</strong> Flutter payment experiences include service fees, payment history and reminders for home-service installations.</p><p><strong>Scope</strong> The showcased scope makes payment-related information and follow-up easier to access.</p></div></details></div></article>
+<article class="project reveal" id="project-hidaya" aria-labelledby="title-hidaya"><div class="project-art"><img src="assets/hidaya-showcase.webp" alt="Hidaya app concept" loading="lazy"></div><div class="project-copy"><div class="project-meta"><span>PRODUCT STRATEGY & UI</span><span>06 / 06</span></div><h3 id="title-hidaya">Hidaya.</h3><p>Product strategy and brand/UI direction, including research, privacy-first and offline-first planning, ethical monetization considerations and a Flutter UI kit. Product in development.</p><div class="tags"><span>Product strategy</span><span>Brand identity</span><span>Flutter UI</span></div><a class="project-action" href="mailto:abidaly.dev@gmail.com?subject=Enquiry%20about%20Hidaya">Discuss a similar project <span aria-hidden="true">↗</span></a><details class="case-notes"><summary>Project details</summary><div><p><strong>Focus</strong> Product direction and UI foundation</p><p><strong>Implementation</strong> Work includes product research, brand and UI direction, privacy-first and offline-first planning, ethical monetization considerations and a Flutter UI kit.</p><p><strong>Scope</strong> Hidaya is a product in development; this is a concept and design-stage showcase, not a claim of a launched product.</p></div></details></div></article>
+</div>
+<div class="project-pagination" data-project-pagination aria-label="Choose a project slide"></div></div></section>
 <section class="about" id="about" data-palette="lavender"><div class="wrap about-grid reveal"><div class="about-intro"><span class="kicker">ABOUT</span><h2>Flutter apps.<br>Built with care.</h2><p class="about-location">Independent Flutter Developer <span aria-hidden="true">·</span> Gujarat, India</p></div><div class="about-details"><p class="about-copy">I turn product requirements into practical mobile features, from responsive interfaces and API integrations to booking and payment flows. I focus on clear communication, reliable implementation and careful testing.</p><div class="about-toolkit"><span class="about-toolkit-label">CORE SKILLS</span><div class="about-facts"><span>Flutter & Dart</span><span>Provider</span><span>REST APIs</span><span>Firebase</span><span>Payments</span><span>Booking flows</span></div></div><p class="about-availability"><strong>My process:</strong> Understand the requirement → Build the feature → Test and deliver.</p></div></div></section>
 <section class="contact" id="contact" data-palette="mint"><div class="wrap reveal"><span class="kicker">HAVE A PROJECT IN MIND?</span><h2>Let’s talk.</h2><div class="contact-actions"><a class="contact-email" href="mailto:abidaly.dev@gmail.com?subject=Flutter%20Project%20Enquiry">abidaly.dev@gmail.com <span aria-hidden="true">↗</span></a><button class="copy-email" id="copyEmail" type="button" aria-label="Copy email address">Copy email</button></div><p class="copy-status" id="copyStatus" role="status" aria-live="polite" aria-atomic="true"></p></div></section>
 </main>
@@ -641,5 +677,38 @@ if(copyEmailButton)copyEmailButton.addEventListener('click',async()=>{
 
 document.getElementById('year').textContent=new Date().getFullYear();
 if(reduced||!window.gsap)document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
+
+/* Accessible project slider controls */
+(()=>{
+ const track=document.querySelector('[data-project-slider]');
+ const prev=document.querySelector('[data-project-prev]');
+ const next=document.querySelector('[data-project-next]');
+ const position=document.querySelector('.slider-position');
+ const pagination=document.querySelector('[data-project-pagination]');
+ if(!track||!prev||!next||!pagination)return;
+ const cards=[...track.querySelectorAll('.project')];
+ cards.forEach((card,i)=>{
+  const dot=document.createElement('button');
+  dot.type='button';dot.setAttribute('aria-label','Show project '+(i+1));
+  dot.addEventListener('click',()=>cards[i].scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest',inline:'start'}));
+  pagination.appendChild(dot);
+ });
+ const dots=[...pagination.children];
+ let activeIndex=0;
+ function update(){
+  const left=track.scrollLeft;
+  let best=0,bestDistance=Infinity;
+  cards.forEach((card,i)=>{const distance=Math.abs(card.offsetLeft-track.offsetLeft-left);if(distance<bestDistance){bestDistance=distance;best=i}});
+  activeIndex=best;
+  position.textContent=String(best+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');
+  dots.forEach((dot,i)=>dot.setAttribute('aria-current',String(i===best)));
+  prev.disabled=best===0;next.disabled=best===cards.length-1;
+ }
+ function move(delta){const target=Math.max(0,Math.min(cards.length-1,activeIndex+delta));cards[target].scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest',inline:'start'});}
+ prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
+ let frame=0;track.addEventListener('scroll',()=>{if(frame)return;frame=requestAnimationFrame(()=>{update();frame=0})},{passive:true});
+ window.addEventListener('resize',update);update();
+})();
+
 </script>
 </body></html>
