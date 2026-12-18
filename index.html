@@ -324,6 +324,20 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--deep);outline-offse
 .art-note{position:absolute;z-index:2;right:4%;bottom:4%;padding:10px 15px;border:1px solid #570d3140;border-radius:999px;background:#fff9ee;color:#570d31;font-size:9px;font-weight:900;letter-spacing:.12em;box-shadow:0 9px 22px #35142518}
 @media(max-width:760px){.role-art{min-height:220px;padding:8px}.role-art:before{inset:8px 3%}.art-note{right:1%;bottom:1%;font-size:8px;padding:8px 11px}}
 @media(prefers-reduced-motion:reduce){.role-art img{transition:none}}
+
+/* Hero showcase cards: display the complete project artwork, not cropped phone thumbnails */
+.hero-stage{min-height:350px;height:clamp(330px,34vw,410px);overflow:visible}
+.phone{width:clamp(190px,21vw,250px);padding:9px 9px 12px;background:#fff9ee;border:1px solid #fff4df;border-radius:20px;box-shadow:0 20px 45px #57133222;overflow:visible;z-index:2}
+.phone img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;object-position:center;border-radius:12px;background:#fff}
+.phone-a{left:3%;top:50px;transform:rotate(-5deg)}
+.phone-b{right:3%;bottom:38px;transform:rotate(5deg)}
+.hero-stage:hover .phone-a{transform:translateY(-7px) rotate(-7deg)}
+.hero-stage:hover .phone-b{transform:translateY(7px) rotate(7deg)}
+.phone-caption{display:block;padding:9px 3px 0;color:#571332;font-size:9px;font-weight:850;letter-spacing:.09em;text-align:center}
+.hero-word{width:min(560px,56%);font-size:clamp(38px,5.6vw,76px);text-align:center}
+@media(max-width:760px){.hero-stage{height:300px;min-height:300px}.phone{width:clamp(130px,36vw,180px);padding:6px 6px 9px;border-radius:15px}.phone img{border-radius:9px}.phone-a{left:0;top:25px}.phone-b{right:0;bottom:20px}.phone-caption{font-size:7px;padding-top:6px}.hero-word{width:68%;font-size:clamp(30px,8vw,48px)}}
+@media(max-width:420px){.hero-stage{height:260px;min-height:260px}.phone{width:128px}.hero-word{width:66%;font-size:30px}}
+@media(prefers-reduced-motion:reduce){.phone,.hero-word{transition:none}}
 </style>
 </head>
 <body data-palette="pink">
@@ -341,8 +355,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--deep);outline-offse
 <h1>What do you want to build?</h1>
 <p class="hero-sub">I turn ideas into thoughtful digital experiences.<br>From the first screen to the final release.</p>
 <div class="hero-stage">
-<div class="phone phone-a"><img src="assets/easybalance-showcase.webp" alt="EasyBalance mobile app screens"></div>
-<div class="phone phone-b"><img src="assets/nntravel-showcase.webp" alt="NNTravel mobile app screens"></div>
+<div class="phone phone-a"><img src="assets/easybalance-showcase.webp" alt="EasyBalance app showcase" width="1200" height="675"><span class="phone-caption">EASYBALANCE · FINANCE APP</span></div>
+<div class="phone phone-b"><img src="assets/nntravel-showcase.webp" alt="NNTravel app showcase" width="1200" height="675"><span class="phone-caption">NNTRAVEL · BOOKING APP</span></div>
 <span class="hero-word" id="heroWord" aria-live="off">Flutter Developer</span><span class="spark spark-a">✳</span><span class="spark spark-b">✦</span>
 </div>
 <div class="hero-bottom"><small>DESIGN MINDED. DETAIL DRIVEN. BUILT WITH FLUTTER.</small><a class="pill" href="#work">Explore my work <span>↗</span></a><small id="heroCount">01 / 03</small></div>
