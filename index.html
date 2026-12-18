@@ -356,8 +356,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--deep);outline-offse
 <h1>What do you want to build?</h1>
 <p class="hero-sub">I turn ideas into thoughtful digital experiences.<br>From the first screen to the final release.</p>
 <div class="hero-stage">
-<div class="phone phone-a"><img src="assets/easybalance-showcase.webp" alt="EasyBalance mobile app screens" loading="eager"></div>
-<div class="phone phone-b"><img src="assets/nntravel-showcase.webp" alt="NNTravel mobile app screens" loading="eager"></div>
+<div class="phone phone-a"><img id="heroVisualA" src="assets/hero-flutter.svg" alt="Flutter and Dart development illustration" loading="eager" width="360" height="450"></div>
+<div class="phone phone-b"><img id="heroVisualB" src="assets/hero-flutter-detail.svg" alt="Flutter app architecture with Provider and services" loading="eager" width="360" height="450"></div>
 <span class="hero-word" id="heroWord" aria-live="off">Flutter Developer</span>
 <span class="spark spark-a" aria-hidden="true">✳</span><span class="spark spark-b" aria-hidden="true">✦</span>
 </div>
@@ -415,7 +415,12 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--deep);outline-offse
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script>
 const body=document.body,word=document.getElementById('heroWord'),count=document.getElementById('heroCount');
-const roles=[{word:'Flutter Developer'},{word:'Mobile App Developer'},{word:'Problem Solver'}];
+const heroVisualA=document.getElementById('heroVisualA'),heroVisualB=document.getElementById('heroVisualB');
+const roles=[
+ {word:'Flutter Developer',a:'assets/hero-flutter.svg',altA:'Flutter and Dart development illustration',b:'assets/hero-flutter-detail.svg',altB:'Flutter app architecture with Provider and services'},
+ {word:'Mobile App Developer',a:'assets/hero-mobile-app.svg',altA:'Mobile app interface screens and navigation',b:'assets/hero-mobile-detail.svg',altB:'Mobile app user journey from explore to confirmation'},
+ {word:'Problem Solver',a:'assets/hero-problem-solving.svg',altA:'Problem solving workflow from bug discovery to verified fix',b:'assets/hero-problem-detail.svg',altB:'Software quality checks and passing tests'}
+];
 const dots=[...document.querySelectorAll('.role-dot')];let active=0,timer;
 let roleChangeTimeout;
 function setRole(i){
@@ -424,6 +429,8 @@ function setRole(i){
  clearTimeout(roleChangeTimeout);
  roleChangeTimeout=setTimeout(()=>{
   word.textContent=roles[active].word;
+  heroVisualA.src=roles[active].a;heroVisualA.alt=roles[active].altA;
+  heroVisualB.src=roles[active].b;heroVisualB.alt=roles[active].altB;
   word.classList.remove('changing');
   count.textContent=String(active+1).padStart(2,'0')+' / 03';
   dots.forEach((d,n)=>{d.classList.toggle('active',n===active);d.setAttribute('aria-pressed',String(n===active))});
