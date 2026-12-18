@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" role="img" aria-labelledby="title desc">
 <title id="title">Flutter, Firebase and REST API development illustration</title>
 <desc id="desc">A central mobile app connected to Flutter, Firebase and REST API technology cards through flowing lines.</desc>
 <defs>
@@ -8,11 +8,11 @@
  <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#54102F" flood-opacity=".13"/></filter>
 </defs>
 <path d="M160 190 C270 190 290 190 365 190 S430 190 480 190 S620 190 700 190 S790 190 820 190" fill="none" stroke="#6B1740" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 11" opacity=".55"/>
-<path d="M220 115 C300 115 335 142 400 172 M740 112 C670 112 625 145 560 172 M480 270 C480 300 480 315 480 330" fill="none" stroke="#6B1740" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 9" opacity=".42"/>
+<path d="M220 115 C300 115 335 142 400 172 M740 112 C670 112 625 145 560 172 M480 302 C480 312 480 320 480 330" fill="none" stroke="#6B1740" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 9" opacity=".42"/>
 <g filter="url(#shadow)">
  <rect x="50" y="62" width="230" height="112" rx="25" fill="#FFF9EF"/>
  <rect x="680" y="62" width="230" height="112" rx="25" fill="#FFF9EF"/>
- <rect x="365" y="265" width="230" height="100" rx="25" fill="#FFF9EF"/>
+ <rect x="330" y="330" width="300" height="100" rx="25" fill="#FFF9EF"/>
  <rect x="395" y="54" width="170" height="248" rx="31" fill="#241B23"/>
  <rect x="405" y="66" width="150" height="224" rx="23" fill="#FFF9EF"/>
 </g>
@@ -30,13 +30,13 @@
 </g>
 <text x="782" y="111" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#321326">Firebase</text>
 <text x="782" y="137" font-family="Arial,sans-serif" font-size="13" fill="#725466">Data &amp; services</text>
-<!-- REST API nodes -->
-<g transform="translate(395 294)" fill="none" stroke="#287B68" stroke-width="4" stroke-linecap="round">
+<!-- REST API card, positioned below the phone with clear separation -->
+<g transform="translate(365 360)" fill="none" stroke="#287B68" stroke-width="4" stroke-linecap="round">
  <circle cx="22" cy="20" r="10"/><circle cx="65" cy="20" r="10"/><circle cx="108" cy="20" r="10"/>
  <path d="M32 20h23M75 20h23"/>
 </g>
-<text x="540" y="310" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#321326">REST APIs</text>
-<text x="540" y="333" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#725466">Connected data flows</text>
+<text x="535" y="374" font-family="Arial,sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#321326">REST APIs</text>
+<text x="535" y="399" font-family="Arial,sans-serif" font-size="13" text-anchor="middle" fill="#725466">Connected data flows</text>
 <!-- App screen -->
 <rect x="421" y="88" width="118" height="42" rx="12" fill="#F6D9E4"/>
 <circle cx="438" cy="109" r="7" fill="#E88EAE"/>
