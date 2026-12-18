@@ -252,6 +252,40 @@ main>section[id],article[id]{scroll-margin-top:112px}
 .faq-item.open .faq-a{max-height:260px;opacity:1;padding:0 18px 18px}
 @media(prefers-reduced-motion:reduce){.faq-a{transition:none}}
 
+
+/* Contact and footer finishing pass */
+.contact{padding:clamp(56px,7vw,88px) 0 clamp(42px,5vw,64px);text-align:center}
+.contact>.wrap{max-width:900px}
+.contact h2{max-width:780px;margin:0 auto;font-size:clamp(40px,5.5vw,64px);line-height:1;letter-spacing:-.045em;text-wrap:balance}
+.contact p{max-width:520px;margin:16px auto 26px;font-size:15px;line-height:1.65}
+.contact-actions{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.contact .button,.contact .button.light{min-height:46px;padding:14px 21px}
+.contact-link{display:inline-flex;align-items:center;min-height:44px;padding:10px 8px;font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.contact-link:hover,.email:hover{opacity:.72}
+.copy-email{min-height:42px;padding:10px 16px;border:1px solid currentColor;border-radius:99px;background:transparent;color:var(--ink);font:700 12px var(--body);cursor:pointer;transition:background .2s,color .2s}
+.copy-email:hover{background:var(--deep);color:#fff}
+.email{width:max-content;max-width:100%;margin:22px auto 0;font-size:clamp(17px,2vw,20px);overflow-wrap:anywhere;text-underline-offset:5px}
+.footer{padding:32px 0 25px;text-align:center;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.footer-brand{font-size:18px}
+.footer-links{display:flex;justify-content:center;align-items:center;gap:clamp(14px,2vw,22px);margin:15px 0;font-size:11px;flex-wrap:wrap}
+.footer-links a,.footer-brand{transition:opacity .2s}
+.footer-links a:hover,.footer-brand:hover{opacity:.65}
+.footer small{font-size:11px;line-height:1.5}
+a:focus-visible,button:focus-visible{outline:3px solid var(--deep);outline-offset:4px}
+@media(max-width:760px){
+ .contact{padding:54px 0 42px}
+ .contact h2{font-size:clamp(36px,9vw,48px);line-height:1.02}
+ .contact p{font-size:14px;max-width:440px;margin:14px auto 22px}
+ .contact-actions{gap:9px}
+ .contact .button,.contact .button.light{min-height:44px;padding:12px 16px}
+ .contact-link{min-height:40px}
+ .email{margin-top:19px;font-size:17px}
+ .footer{padding:27px 0 22px}
+ .footer-links{gap:12px 18px;margin:13px 0}
+}
+@media(max-width:380px){.contact-actions{max-width:320px;margin-inline:auto}.contact-actions .button{flex:1 1 135px}.contact-link,.copy-email{flex:1 1 110px;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.contact-link,.footer-links a,.footer-brand,.copy-email{transition:none}}
+
 </style>
 </head>
 <body data-palette="pink">
@@ -320,7 +354,7 @@ main>section[id],article[id]{scroll-margin-top:112px}
 <div class="faq-item"><button class="faq-q" id="faq-q-5" aria-controls="faq-a-5" aria-expanded="false"><span>How can I get in touch?</span><span>+</span></button><div class="faq-a" id="faq-a-5" role="region" aria-labelledby="faq-q-5">Send an email or connect through LinkedIn. Include a little context about your app or project so I can understand what you need.</div></div>
 <div class="faq-item"><button class="faq-q" id="faq-q-6" aria-controls="faq-a-6" aria-expanded="false"><span>Are you available for freelance or remote collaboration?</span><span>+</span></button><div class="faq-a" id="faq-a-6" role="region" aria-labelledby="faq-q-6">I am open to discussing suitable Flutter projects and remote collaboration. Share your scope, timeline and expectations by email so we can see whether it is a good fit.</div></div>
 </div></div></section>
-<section class="contact" id="contact" data-palette="mint"><div class="wrap reveal"><span class="kicker">HAVE A PROJECT IN MIND?</span><h2>Let’s build something<br>useful together.</h2><p>Need a new Flutter app, a feature built, or help improving an existing product? Tell me what you’re working on.</p><div class="contact-actions"><a class="button" href="mailto:abidaly.dev@gmail.com?subject=Flutter%20Project%20Enquiry">Start a project ↗</a><a class="button light" href="assets/Maknojiya_Abidali_CV.pdf" download>Download CV ↓</a><a class="button light" href="https://www.linkedin.com/in/maknojiya-abidali-15a3bb377/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><button class="copy-email" id="copyEmail" type="button" aria-label="Copy email address">Copy email</button></div><a class="email" href="mailto:abidaly.dev@gmail.com">abidaly.dev@gmail.com</a></div></section>
+<section class="contact" id="contact" data-palette="mint"><div class="wrap reveal"><span class="kicker">HAVE A PROJECT IN MIND?</span><h2>Let’s build something<br>useful together.</h2><p>Need a new Flutter app, a feature built, or help improving an existing product? Tell me what you’re working on.</p><div class="contact-actions"><a class="button" href="mailto:abidaly.dev@gmail.com?subject=Flutter%20Project%20Enquiry">Start a project ↗</a><a class="button light" href="assets/Maknojiya_Abidali_CV.pdf" download>Download CV ↓</a><a class="contact-link" href="https://www.linkedin.com/in/maknojiya-abidali-15a3bb377/" target="_blank" rel="noopener noreferrer">LinkedIn profile ↗</a><button class="copy-email" id="copyEmail" type="button" aria-label="Copy email address" aria-live="polite">Copy email</button></div><a class="email" href="mailto:abidaly.dev@gmail.com">abidaly.dev@gmail.com</a></div></section>
 </main>
 <footer class="footer"><div class="wrap"><a class="footer-brand" href="#home">MAKNOJIYA.</a><div class="footer-links"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a href="https://github.com/maknojiyaali7" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/maknojiya-abidali-15a3bb377/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div><small>© <span id="year"></span> Maknojiya Abidali. All rights reserved.</small></div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
@@ -447,7 +481,9 @@ if(copyEmailButton)copyEmailButton.addEventListener('click',async()=>{
    const copied=document.execCommand('copy');field.remove();if(!copied)throw new Error('Copy unavailable');
   }
   copyEmailButton.textContent='Email copied ✓';copyEmailButton.setAttribute('aria-label','Email address copied');
- }catch(error){copyEmailButton.textContent=address;copyEmailButton.setAttribute('aria-label',address)}
+  window.clearTimeout(copyEmailButton._resetTimer);
+  copyEmailButton._resetTimer=window.setTimeout(()=>{copyEmailButton.textContent='Copy email';copyEmailButton.setAttribute('aria-label','Copy email address')},2500);
+ }catch(error){copyEmailButton.textContent='Select email below';copyEmailButton.setAttribute('aria-label','Copy failed. Select the email address shown below');}
 });
 
 document.getElementById('year').textContent=new Date().getFullYear();
