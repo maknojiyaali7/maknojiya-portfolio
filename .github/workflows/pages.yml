@@ -17,26 +17,19 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Extract and validate showcase images
+      - name: Validate optimized showcase images
         shell: bash
         run: |
           set -euo pipefail
-          archive="assets/portfolio-quality-showcases.zip"
-          test -f "$archive"
-          mkdir -p /tmp/portfolio-quality-showcases
-          unzip -oq "$archive" -d /tmp/portfolio-quality-showcases
           for project in easybalance nntravel scanmyflight skynet zoobapay hidaya; do
-            source_file="$(find /tmp/portfolio-quality-showcases -type f -name "${project}-showcase.webp" -print -quit)"
-            if [[ -z "$source_file" ]]; then
-              echo "Missing showcase image: ${project}-showcase.webp"
-              echo "Archive contents:"
-              unzip -l "$archive"
+            image="assets/${project}-showcase.webp"
+            if [[ ! -s "$image" ]]; then
+              echo "Missing or empty showcase image: $image"
               exit 1
             fi
-            install -m 0644 "$source_file" "assets/${project}-showcase.webp"
+            file "$image"
           done
-          echo "All six showcase assets are ready:"
-          ls -lh assets/*-showcase.webp
+          echo "All six optimized showcase images are present."
       - name: Setup Pages
         uses: actions/configure-pages@v5
         with:
